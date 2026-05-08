@@ -22,274 +22,276 @@ Ing. Diana Arias
 
 import javax.swing.JOptionPane;
 
-public class SistemaAcademicoGUI {
+	public class SistemaAcademicoGUI {
 
-    // ==============================
-    // VARIABLES GLOBALES
-    // ==============================
+	    // ==============================
+	    // VARIABLES GLOBALES
+	    // ==============================
 
-    static String[] estudiantes = new String[5];
-    static double[][] notas = new double[5][3];
+	    static String[] estudiantes = new String[5];
+	    static double[][] notas = new double[5][3];
 
-    // ==============================
-    // MÉTODO PRINCIPAL
-    // ==============================
+	    // ==============================
+	    // MÉTODO PRINCIPAL
+	    // ==============================
 
-    public static void main(String[] args) {
+	    public static void main(String[] args) {
 
-        menuPrincipal();
-    }
+	        menuPrincipal();
+	    }
 
-    // ==============================
-    // MENÚ PRINCIPAL
-    // ==============================
+	    // ==============================
+	    // MENÚ PRINCIPAL
+	    // ==============================
 
-    public static void menuPrincipal() {
+	    public static void menuPrincipal() {
 
-        int opcion;
+	        int opcion;
 
-        do {
+	        do {
 
-            String menu = """
-                    
-                    =================================
-                      SISTEMA ACADÉMICO JAVA
-                    =================================
-                    
-                    1. Registrar estudiantes
-                    2. Mostrar estudiantes
-                    3. Calcular promedios
-                    4. Buscar estudiante
-                    5. Estadísticas
-                    6. Factorial (Recursión)
-                    7. Salir
-                    
-                    Seleccione una opción:
-                    """;
+	            String menu = """
+	                   
+	                   =================================
+	                     SISTEMA ACADÉMICO JAVA
+	                   =================================
+	                   
+	                   1. Registrar estudiantes
+	                   2. Mostrar estudiantes
+	                   3. Calcular promedios
+	                   4. Buscar estudiante
+	                   5. Estadísticas
+	                   6. Factorial (Recursión)
+	                   7. Salir
+	                   
+	                   Seleccione una opción:
+	                   """;
 
-            opcion = Integer.parseInt(
-                    JOptionPane.showInputDialog(menu));
+	            opcion = Integer.parseInt(
+	                    JOptionPane.showInputDialog(menu));
 
-            switch (opcion) {
+	            switch (opcion) {
 
-                case 1:
-                    registrarEstudiantes();
-                    break;
+	                case 1:
+	                    registrarEstudiantes();
+	                    break;
 
-                case 2:
-                    mostrarEstudiantes();
-                    break;
+	                case 2:
+	                    mostrarEstudiantes();
+	                    break;
 
-                case 3:
-                    calcularPromedios();
-                    break;
+	                case 3:
+	                    calcularPromedios();
+	                    break;
 
-                case 4:
-                    buscarEstudiante();
-                    break;
+	                case 4:
+	                    buscarEstudiante();
+	                    break;
 
-                case 5:
-                    estadisticas();
-                    break;
+	                case 5:
+	                    estadisticas();
+	                    break;
 
-                case 6:
-                    calcularFactorial();
-                    break;
+	                case 6:
+	                    calcularFactorial();
+	                    break;
 
-                case 7:
-                    JOptionPane.showMessageDialog(null,
-                            "Gracias por usar el sistema");
-                    break;
+	                case 7:
+	                    JOptionPane.showMessageDialog(null,
+	                            "Gracias por usar el sistema");
+	                    break;
 
-                default:
-                    JOptionPane.showMessageDialog(null,
-                            "Opción inválida");
+	                default:
+	                    JOptionPane.showMessageDialog(null,
+	                            "Opción inválida");
 
-            }
+	            }
 
-        } while (opcion != 7);
-    }
+	        } while (opcion != 7);
+	    }
 
-    // ==============================
-    // REGISTRAR ESTUDIANTES
-    // ==============================
+	    // ==============================
+	    // REGISTRAR ESTUDIANTES
+	    // ==============================
 
-    public static void registrarEstudiantes() {
+	    public static void registrarEstudiantes() {
 
-        for (int i = 0; i < estudiantes.length; i++) {
+	        for (int i = 0; i < estudiantes.length; i++) {
 
-            estudiantes[i] = JOptionPane.showInputDialog(
-                    "Ingrese nombre del estudiante " + (i + 1));
+	            estudiantes[i] = JOptionPane.showInputDialog(
+	                    "Ingrese nombre del estudiante " + (i + 1));
 
-            for (int j = 0; j < 3; j++) {
+	            for (int j = 0; j < 3; j++) {
 
-                notas[i][j] = Double.parseDouble(
-                        JOptionPane.showInputDialog(
-                                "Ingrese nota " + (j + 1)));
-            }
-        }
+	                notas[i][j] = Double.parseDouble(
+	                        JOptionPane.showInputDialog(
+	                                "Ingrese nota " + (j + 1)));
+	            }
+	        }
 
-        JOptionPane.showMessageDialog(null,
-                "Registro exitoso");
-    }
+	        JOptionPane.showMessageDialog(null,
+	                "Registro exitoso");
+	    }
 
-    // ==============================
-    // MOSTRAR ESTUDIANTES
-    // ==============================
+	    // ==============================
+	    // MOSTRAR ESTUDIANTES
+	    // ==============================
 
-    public static void mostrarEstudiantes() {
+	    public static void mostrarEstudiantes() {
 
-        String salida = "LISTA DE ESTUDIANTES\n\n";
+	        String salida = "LISTA DE ESTUDIANTES\n\n";
 
-        for (int i = 0; i < estudiantes.length; i++) {
+	        for (int i = 0; i < estudiantes.length; i++) {
 
-            salida += "Estudiante: " + estudiantes[i] + "\n";
+	            salida += "Estudiante: " + estudiantes[i] + "\n";
 
-            for (int j = 0; j < 3; j++) {
+	            for (int j = 0; j < 3; j++) {
 
-                salida += "Nota " + (j + 1)
-                        + ": " + notas[i][j] + "\n";
-            }
+	                salida += "Nota " + (j + 1)
+	                        + ": " + notas[i][j] + "\n";
+	            }
 
-            salida += "----------------------\n";
-        }
+	            salida += "----------------------\n";
+	        }
 
-        JOptionPane.showMessageDialog(null, salida);
-    }
+	        JOptionPane.showMessageDialog(null, salida);
+	    }
 
-    // ==============================
-    // CALCULAR PROMEDIOS
-    // ==============================
+	    // ==============================
+	    // CALCULAR PROMEDIOS
+	    // ==============================
 
-    public static void calcularPromedios() {
+	    public static void calcularPromedios() {
 
-        String resultado = "PROMEDIOS\n\n";
+	        String resultado = "PROMEDIOS\n\n";
 
-        for (int i = 0; i < estudiantes.length; i++) {
+	        for (int i = 0; i < estudiantes.length; i++) {
 
-            double promedio = promedioEstudiante(i);
+	            double promedio = promedioEstudiante(i);
 
-            resultado += estudiantes[i]
-                    + " -> " + promedio;
+	            resultado += estudiantes[i]
+	                    + " -> " + promedio;
 
-            if (promedio >= 3.0) {
+	            if (promedio >= 3.0) {
 
-                resultado += " APROBÓ\n";
+	                resultado += " APROBÓ\n";
 
-            } else {
+	            } else {
 
-                resultado += " REPROBÓ\n";
-            }
-        }
+	                resultado += " REPROBÓ\n";
+	            }
+	        }
 
-        JOptionPane.showMessageDialog(null, resultado);
-    }
+	        JOptionPane.showMessageDialog(null, resultado);
+	    }
 
-    // ==============================
-    // MÉTODO PROMEDIO
-    // ==============================
+	    // ==============================
+	    // MÉTODO PROMEDIO
+	    // ==============================
 
-    public static double promedioEstudiante(int posicion) {
+	    public static double promedioEstudiante(int posicion) {
 
-        double suma = 0;
+	        double suma = 0;
 
-        for (int j = 0; j < 3; j++) {
+	        for (int j = 0; j < 3; j++) {
 
-            suma += notas[posicion][j];
-        }
+	            suma += notas[posicion][j];
+	        }
 
-        return suma / 3;
-    }
+	        return suma / 3;
+	    }
 
-    // ==============================
-    // BUSCAR ESTUDIANTE
-    // ==============================
+	    // ==============================
+	    // BUSCAR ESTUDIANTE
+	    // ==============================
 
-    public static void buscarEstudiante() {
+	    public static void buscarEstudiante() {
 
-        String buscar = JOptionPane.showInputDialog(
-                "Ingrese nombre del estudiante");
+	        String buscar = JOptionPane.showInputDialog(
+	                "Ingrese nombre del estudiante");
 
-        boolean encontrado = false;
+	        boolean encontrado = false;
 
-        for (int i = 0; i < estudiantes.length; i++) {
+	        for (int i = 0; i < estudiantes.length; i++) {
 
-            if (estudiantes[i].equalsIgnoreCase(buscar)) {
+	            if (estudiantes[i] != null &&
+	                estudiantes[i].equalsIgnoreCase(buscar)) {
 
-                double promedio = promedioEstudiante(i);
+	                double promedio = promedioEstudiante(i);
 
-                JOptionPane.showMessageDialog(null,
-                        "Estudiante encontrado\n\n"
-                                + "Nombre: " + estudiantes[i]
-                                + "\nPromedio: " + promedio);
+	                JOptionPane.showMessageDialog(null,
+	                        "Estudiante encontrado\n\n"
+	                                + "Nombre: " + estudiantes[i]
+	                                + "\nPromedio: " + promedio);
 
-                encontrado = true;
-            }
-        }
+	                encontrado = true;
+	            }
+	        }
 
-        if (!encontrado) {
+	        if (!encontrado) {
 
-            JOptionPane.showMessageDialog(null,
-                    "Estudiante no encontrado");
-        }
-    }
+	            JOptionPane.showMessageDialog(null,
+	                    "Estudiante no encontrado");
+	        }
+	    }
 
-    // ==============================
-    // ESTADÍSTICAS
-    // ==============================
+	    // ==============================
+	    // ESTADÍSTICAS
+	    // ==============================
 
-    public static void estadisticas() {
+	    public static void estadisticas() {
 
-        double mayor = 0;
-        String mejor = "";
+	        double mayor = 0;
+	        String mejor = "";
 
-        for (int i = 0; i < estudiantes.length; i++) {
+	        for (int i = 0; i < estudiantes.length; i++) {
 
-            double promedio = promedioEstudiante(i);
+	            double promedio = promedioEstudiante(i);
 
-            if (promedio > mayor) {
+	            if (promedio > mayor) {
 
-                mayor = promedio;
-                mejor = estudiantes[i];
-            }
-        }
+	                mayor = promedio;
+	                mejor = estudiantes[i];
+	            }
+	        }
 
-        JOptionPane.showMessageDialog(null,
-                """
-                ESTADÍSTICAS DEL CURSO
-                
-                Mejor estudiante:
-                """ + mejor
-                        + "\nPromedio: " + mayor);
-    }
+	        JOptionPane.showMessageDialog(null,
+	                "ESTADÍSTICAS DEL CURSO\n\n"
+	                        + "Mejor estudiante: "
+	                        + mejor
+	                        + "\nPromedio: "
+	                        + mayor);
+	    }
 
-    // ==============================
-    // RECURSIÓN
-    // ==============================
+	    // ==============================
+	    // RECURSIÓN
+	    // ==============================
 
-    public static void calcularFactorial() {
+	    public static void calcularFactorial() {
 
-        int numero = Integer.parseInt(
-                JOptionPane.showInputDialog(
-                        "Ingrese número"));
+	        int numero = Integer.parseInt(
+	                JOptionPane.showInputDialog(
+	                        "Ingrese número"));
 
-        int resultado = factorial(numero);
+	        int resultado = factorial(numero);
 
-        JOptionPane.showMessageDialog(null,
-                "Factorial = " + resultado);
-    }
+	        JOptionPane.showMessageDialog(null,
+	                "Factorial = " + resultado);
+	    }
 
-    // ==============================
-    // MÉTODO RECURSIVO
-    // ==============================
+	    // ==============================
+	    // MÉTODO RECURSIVO
+	    // ===========================dd===
 
-    public static int factorial(int n) {
+	    public static int factorial(int n) {
 
-        if (n == 0) {
+	        if (n == 0) {
 
-            return 1;
-        }
+	            return 1;
+	        }
 
-        return n * factorial(n - 1);
-    }
-}
+	        return n * factorial(n - 1);
+	    }
+
+	}
+
