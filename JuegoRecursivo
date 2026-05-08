@@ -1,0 +1,248 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class JuegoRecursivo extends JPanel
+        implements KeyListener {
+
+    /**
+	     * 
+	     */
+	    private static final long serialVersionUID = 1L;
+
+	// =============================
+    // MATRIZ DEL LABERINTO
+    // =============================
+
+    int[][] laberinto = {
+            {1,1,1,1,1,1,1,1,1,1},
+            {1,0,0,0,0,0,0,0,0,1},
+            {1,0,1,1,1,1,1,1,0,1},
+            {1,0,1,0,0,0,0,1,0,1},
+            {1,0,1,0,1,1,0,1,0,1},
+            {1,0,1,0,0,1,0,1,0,1},
+            {1,0,1,1,0,1,0,1,0,1},
+            {1,0,0,0,0,1,0,0,0,1},
+            {1,1,1,1,0,0,0,1,2,1},
+            {1,1,1,1,1,1,1,1,1,1}
+    };
+
+    // =============================
+    // JUGADOR
+    // =============================
+
+    int jugadorX = 1;
+    int jugadorY = 1;
+
+    int tamaño = 60;
+
+    // =============================
+    // CONSTRUCTOR
+    // =============================
+
+    public JuegoRecursivo() {
+
+        JFrame ventana = new JFrame(
+                "Juego Recursivo - Ingeniería");
+
+        ventana.add(this);
+
+        ventana.setSize(620, 640);
+        ventana.setDefaultCloseOperation(
+                JFrame.EXIT_ON_CLOSE);
+
+        ventana.setVisible(true);
+
+        ventana.addKeyListener(this);
+    }
+
+    // =============================
+    // DIBUJAR
+    // =============================
+
+    public void paint(Graphics g) {
+
+        super.paint(g);
+
+        for(int fila = 0;
+            fila < laberinto.length;
+            fila++) {
+
+            for(int columna = 0;
+                columna < laberinto[fila].length;
+                columna++) {
+
+                if(laberinto[fila][columna] == 1) {
+
+                    g.setColor(Color.BLACK);
+
+                } else if(laberinto[fila][columna] == 2) {
+
+                    g.setColor(Color.GREEN);
+
+                } else if(laberinto[fila][columna] == 3) {
+
+                    g.setColor(Color.YELLOW);
+
+                } else {
+
+                    g.setColor(Color.WHITE);
+                }
+
+                g.fillRect(
+                        columna * tamaño,
+                        fila * tamaño,
+                        tamaño,
+                        tamaño);
+
+                g.setColor(Color.GRAY);
+
+                g.drawRect(
+                        columna * tamaño,
+                        fila * tamaño,
+                        tamaño,
+                        tamaño);
+            }
+        }
+
+        // =========================
+        // JUGADOR
+        // =========================
+
+        g.setColor(Color.RED);
+
+        g.fillOval(
+                jugadorX * tamaño + 10,
+                jugadorY * tamaño + 10,
+                40,
+                40);
+    }
+
+    // =============================
+    // MOVIMIENTO
+    // =============================
+
+    public void mover(int dx, int dy) {
+
+        int nuevoX = jugadorX + dx;
+        int nuevoY = jugadorY + dy;
+
+        if(laberinto[nuevoY][nuevoX] != 1) {
+
+            jugadorX = nuevoX;
+            jugadorY = nuevoY;
+        }
+
+        if(laberinto[jugadorY][jugadorX] == 2) {
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    "¡GANASTE!");
+        }
+
+        repaint();
+    }
+
+    // =============================
+    // RECURSIVIDAD
+    // =============================
+
+    public boolean resolver(
+            int x,
+            int y) {
+
+        // SALIDA
+
+        if(laberinto[y][x] == 2) {
+
+            return true;
+        }
+
+        // CAMINO INVÁLIDO
+
+        if(laberinto[y][x] != 0) {
+
+            return false;
+        }
+
+        // MARCAR CAMINO
+
+        laberinto[y][x] = 3;
+
+        repaint();
+
+        try {
+
+            Thread.sleep(100);
+
+        } catch(Exception e) {
+
+        }
+
+        // EXPLORAR DIRECCIONES
+
+        if(resolver(x + 1, y) ||
+           resolver(x - 1, y) ||
+           resolver(x, y + 1) ||
+           resolver(x, y - 1)) {
+
+            return true;
+        }
+
+        return false;
+    }
+
+    // =============================
+    // TECLADO
+    // =============================
+
+    public void keyPressed(KeyEvent e) {
+
+        if(e.getKeyCode() == KeyEvent.VK_RIGHT) {
+
+            mover(1,0);
+        }
+
+        if(e.getKeyCode() == KeyEvent.VK_LEFT) {
+
+            mover(-1,0);
+        }
+
+        if(e.getKeyCode() == KeyEvent.VK_UP) {
+
+            mover(0,-1);
+        }
+
+        if(e.getKeyCode() == KeyEvent.VK_DOWN) {
+
+            mover(0,1);
+        }
+
+        // =========================
+        // TECLA R
+        // RESOLVER AUTOMÁTICO
+        // =========================
+
+        if(e.getKeyCode() == KeyEvent.VK_R) {
+
+            resolver(jugadorX, jugadorY);
+        }
+    }
+
+    public void keyReleased(KeyEvent e) {
+
+    }
+
+    public void keyTyped(KeyEvent e) {
+
+    }
+
+    // =============================
+    // MAIN
+    // =============================
+
+    public static void main(String[] args) {
+
+        new JuegoRecursivo();
+    }
+}
