@@ -1,0 +1,403 @@
+import javax.swing.JOptionPane;
+
+public class MenuRecursividad {
+
+    // ==============================
+    // MÉTODO PRINCIPAL
+    // ==============================
+
+    public static void main(String[] args) {
+
+        menu();
+    }
+
+    // ==============================
+    // MENÚ PRINCIPAL
+    // ==============================
+
+    public static void menu() {
+
+        int opcion;
+
+        do {
+
+            String menu = """
+                    
+                    ==============================
+                    MENU RECURSIVIDAD JAVA
+                    ==============================
+                    
+                    1. Factorial
+                    2. Fibonacci
+                    3. Potencia
+                    4. Suma de números
+                    5. Contar hacia atrás
+                    6. Multiplicación recursiva
+                    7. Máximo común divisor
+                    8. Suma de dígitos
+                    9. Invertir número
+                    10. Contar vocales
+                    11. Salir
+                    
+                    Seleccione una opción:
+                    """;
+
+            opcion = Integer.parseInt(
+                    JOptionPane.showInputDialog(menu));
+
+            switch (opcion) {
+
+                case 1:
+                    opcionFactorial();
+                    break;
+
+                case 2:
+                    opcionFibonacci();
+                    break;
+
+                case 3:
+                    opcionPotencia();
+                    break;
+
+                case 4:
+                    opcionSuma();
+                    break;
+
+                case 5:
+                    opcionCuentaAtras();
+                    break;
+
+                case 6:
+                    opcionMultiplicacion();
+                    break;
+
+                case 7:
+                    opcionMCD();
+                    break;
+
+                case 8:
+                    opcionSumaDigitos();
+                    break;
+
+                case 9:
+                    opcionInvertirNumero();
+                    break;
+
+                case 10:
+                    opcionContarVocales();
+                    break;
+
+                case 11:
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Programa finalizado");
+                    break;
+
+                default:
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Opción inválida");
+            }
+
+        } while (opcion != 11);
+    }
+
+    // ==============================
+    // 1. FACTORIAL
+    // ==============================
+
+    public static void opcionFactorial() {
+
+        int n = Integer.parseInt(
+                JOptionPane.showInputDialog(
+                        "Ingrese número"));
+
+        int resultado = factorial(n);
+
+        JOptionPane.showMessageDialog(
+                null,
+                "Factorial = " + resultado);
+    }
+
+    public static int factorial(int n) {
+
+        if (n == 0) {
+
+            return 1;
+        }
+
+        return n * factorial(n - 1);
+    }
+
+    // ==============================
+    // 2. FIBONACCI
+    // ==============================
+
+    public static void opcionFibonacci() {
+
+        int n = Integer.parseInt(
+                JOptionPane.showInputDialog(
+                        "Ingrese posición"));
+
+        int resultado = fibonacci(n);
+
+        JOptionPane.showMessageDialog(
+                null,
+                "Fibonacci = " + resultado);
+    }
+
+    public static int fibonacci(int n) {
+
+        if (n <= 1) {
+
+            return n;
+        }
+
+        return fibonacci(n - 1) + fibonacci(n - 2);
+    }
+
+    // ==============================
+    // 3. POTENCIA
+    // ==============================
+
+    public static void opcionPotencia() {
+
+        int base = Integer.parseInt(
+                JOptionPane.showInputDialog(
+                        "Ingrese base"));
+
+        int exponente = Integer.parseInt(
+                JOptionPane.showInputDialog(
+                        "Ingrese exponente"));
+
+        int resultado = potencia(base, exponente);
+
+        JOptionPane.showMessageDialog(
+                null,
+                "Resultado = " + resultado);
+    }
+
+    public static int potencia(int base, int exp) {
+
+        if (exp == 0) {
+
+            return 1;
+        }
+
+        return base * potencia(base, exp - 1);
+    }
+
+    // ==============================
+    // 4. SUMA DE NÚMEROS
+    // ==============================
+
+    public static void opcionSuma() {
+
+        int n = Integer.parseInt(
+                JOptionPane.showInputDialog(
+                        "Ingrese número"));
+
+        int resultado = suma(n);
+
+        JOptionPane.showMessageDialog(
+                null,
+                "Suma = " + resultado);
+    }
+
+    public static int suma(int n) {
+
+        if (n == 0) {
+
+            return 0;
+        }
+
+        return n + suma(n - 1);
+    }
+
+    // ==============================
+    // 5. CONTAR HACIA ATRÁS
+    // ==============================
+
+    public static void opcionCuentaAtras() {
+
+        int n = Integer.parseInt(
+                JOptionPane.showInputDialog(
+                        "Ingrese número"));
+
+        cuentaAtras(n);
+    }
+
+    public static void cuentaAtras(int n) {
+
+        if (n < 0) {
+
+            return;
+        }
+
+        JOptionPane.showMessageDialog(
+                null,
+                "Número: " + n);
+
+        cuentaAtras(n - 1);
+    }
+
+    // ==============================
+    // 6. MULTIPLICACIÓN RECURSIVA
+    // ==============================
+
+    public static void opcionMultiplicacion() {
+
+        int a = Integer.parseInt(
+                JOptionPane.showInputDialog(
+                        "Ingrese primer número"));
+
+        int b = Integer.parseInt(
+                JOptionPane.showInputDialog(
+                        "Ingrese segundo número"));
+
+        int resultado = multiplicacion(a, b);
+
+        JOptionPane.showMessageDialog(
+                null,
+                "Resultado = " + resultado);
+    }
+
+    public static int multiplicacion(int a, int b) {
+
+        if (b == 0) {
+
+            return 0;
+        }
+
+        return a + multiplicacion(a, b - 1);
+    }
+
+    // ==============================
+    // 7. MÁXIMO COMÚN DIVISOR
+    // ==============================
+
+    public static void opcionMCD() {
+
+        int a = Integer.parseInt(
+                JOptionPane.showInputDialog(
+                        "Ingrese primer número"));
+
+        int b = Integer.parseInt(
+                JOptionPane.showInputDialog(
+                        "Ingrese segundo número"));
+
+        int resultado = mcd(a, b);
+
+        JOptionPane.showMessageDialog(
+                null,
+                "MCD = " + resultado);
+    }
+
+    public static int mcd(int a, int b) {
+
+        if (b == 0) {
+
+            return a;
+        }
+
+        return mcd(b, a % b);
+    }
+
+    // ==============================
+    // 8. SUMA DE DÍGITOS
+    // ==============================
+
+    public static void opcionSumaDigitos() {
+
+        int n = Integer.parseInt(
+                JOptionPane.showInputDialog(
+                        "Ingrese número"));
+
+        int resultado = sumaDigitos(n);
+
+        JOptionPane.showMessageDialog(
+                null,
+                "Suma de dígitos = " + resultado);
+    }
+
+    public static int sumaDigitos(int n) {
+
+        if (n == 0) {
+
+            return 0;
+        }
+
+        return (n % 10) + sumaDigitos(n / 10);
+    }
+
+    // ==============================
+    // 9. INVERTIR NÚMERO
+    // ==============================
+
+    public static void opcionInvertirNumero() {
+
+        int n = Integer.parseInt(
+                JOptionPane.showInputDialog(
+                        "Ingrese número"));
+
+        String resultado = invertirNumero(
+                Integer.toString(n));
+
+        JOptionPane.showMessageDialog(
+                null,
+                "Invertido = " + resultado);
+    }
+
+    public static String invertirNumero(String n) {
+
+        if (n.length() <= 1) {
+
+            return n;
+        }
+
+        return invertirNumero(n.substring(1))
+                + n.charAt(0);
+    }
+
+    // ==============================
+    // 10. CONTAR VOCALES
+    // ==============================
+
+    public static void opcionContarVocales() {
+
+        String texto = JOptionPane.showInputDialog(
+                "Ingrese texto");
+
+        int resultado = contarVocales(
+                texto.toLowerCase(), 0);
+
+        JOptionPane.showMessageDialog(
+                null,
+                "Cantidad de vocales = "
+                        + resultado);
+    }
+
+    public static int contarVocales(
+            String texto,
+            int posicion) {
+
+        if (posicion == texto.length()) {
+
+            return 0;
+        }
+
+        char c = texto.charAt(posicion);
+
+        int suma = 0;
+
+        if (c == 'a' || c == 'e'
+                || c == 'i' || c == 'o'
+                || c == 'u') {
+
+            suma = 1;
+        }
+
+        return suma + contarVocales(
+                texto,
+                posicion + 1);
+    }
