@@ -1,0 +1,383 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.util.Random;
+
+public class SnakeGame extends JPanel
+        implements ActionListener, KeyListener {
+
+    // ==============================
+    // VARIABLES DEL JUEGO
+    // ==============================
+
+    final int ANCHO = 600;
+    final int ALTO = 600;
+    final int TAMAÑO = 25;
+
+    final int TOTAL = (ANCHO * ALTO) / (TAMAÑO * TAMAÑO);
+
+    int[] x = new int[TOTAL];
+    int[] y = new int[TOTAL];
+
+    int partes = 6;
+    int comidaX;
+    int comidaY;
+
+    char direccion = 'R';
+
+    boolean jugando = true;
+
+    Timer timer;
+    Random random;
+
+    // ==============================
+    // CONSTRUCTOR
+    // ==============================
+
+    public SnakeGame() {
+
+        random = new Random();
+
+        this.setPreferredSize(
+                new Dimension(ANCHO, ALTO));
+
+        this.setBackground(Color.BLACK);
+
+        this.setFocusable(true);
+
+        this.addKeyListener(this);
+
+        iniciarJuego();
+    }
+
+    // ==============================
+    // INICIAR JUEGO
+    // ==============================
+
+    public void iniciarJuego() {
+
+        nuevaComida();
+
+        timer = new Timer(120, this);
+
+        timer.start();
+    }
+
+    // ==============================
+    // GENERAR COMIDA
+    // ==============================
+
+    public void nuevaComida() {
+
+        comidaX = random.nextInt(ANCHO / TAMAÑO)
+                * TAMAÑO;
+
+        comidaY = random.nextInt(ALTO / TAMAÑO)
+                * TAMAÑO;
+    }
+
+    // ==============================
+    // DIBUJAR
+    // ==============================
+
+    public void paintComponent(Graphics g) {
+
+        super.paintComponent(g);
+
+        dibujar(g);
+    }
+
+    public void dibujar(Graphics g) {
+
+        if (jugando) {
+
+            // ======================
+            // COMIDA
+            // ======================
+
+            g.setColor(Color.RED);
+
+            g.fillOval(
+                    comidaX,
+                    comidaY,
+                    TAMAÑO,
+                    TAMAÑO);
+
+            // ======================
+            // CULEBRA
+            // ======================
+
+            for (int i = 0; i < partes; i++) {
+
+                if (i == 0) {
+
+                    g.setColor(Color.GREEN);
+
+                } else {
+
+                    g.setColor(
+                            new Color(45, 180, 0));
+                }
+
+                g.fillRect(
+                        x[i],
+                        y[i],
+                        TAMAÑO,
+                        TAMAÑO);
+            }
+
+            // ======================
+            // PUNTAJE
+            // ======================
+
+            g.setColor(Color.WHITE);
+
+            g.setFont(
+                    new Font(
+                            "Arial",
+                            Font.BOLD,
+                            25));
+
+            g.drawString(
+                    "Puntos: " + (partes - 6),
+                    20,
+                    30);
+
+        } else {
+
+            gameOver(g);
+        }
+    }
+
+    // ==============================
+    // MOVIMIENTO
+    // ==============================
+
+    public void mover() {
+
+        for (int i = partes; i > 0; i--) {
+
+            x[i] = x[i - 1];
+            y[i] = y[i - 1];
+        }
+
+        switch (direccion) {
+
+            case 'U':
+                y[0] = y[0] - TAMAÑO;
+                break;
+
+            case 'D':
+                y[0] = y[0] + TAMAÑO;
+                break;
+
+            case 'L':
+                x[0] = x[0] - TAMAÑO;
+                break;
+
+            case 'R':
+                x[0] = x[0] + TAMAÑO;
+                break;
+        }
+    }
+
+    // ==============================
+    // COMER
+    // ==============================
+
+    public void revisarComida() {
+
+        if (x[0] == comidaX
+                && y[0] == comidaY) {
+
+            partes++;
+
+            nuevaComida();
+        }
+    }
+
+    // ==============================
+    // COLISIONES
+    // ==============================
+
+    public void revisarColisiones() {
+
+        // ==========================
+        // COLISIÓN CONSIGO MISMA
+        // ==========================
+
+        for (int i = partes; i > 0; i--) {
+
+            if ((x[0] == x[i])
+                    && (y[0] == y[i])) {
+
+                jugando = false;
+            }
+        }
+
+        // ==========================
+        // BORDES
+        // ==========================
+
+        if (x[0] < 0) {
+
+            jugando = false;
+        }
+
+        if (x[0] >= ANCHO) {
+
+            jugando = false;
+        }
+
+        if (y[0] < 0) {
+
+            jugando = false;
+        }
+
+        if (y[0] >= ALTO) {
+
+            jugando = false;
+        }
+
+        if (!jugando) {
+
+            timer.stop();
+        }
+    }
+
+    // ==============================
+    // GAME OVER
+    // ==============================
+
+    public void gameOver(Graphics g) {
+
+        g.setColor(Color.RED);
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        50));
+
+        FontMetrics metrics =
+                getFontMetrics(g.getFont());
+
+        g.drawString(
+                "GAME OVER",
+                (ANCHO - metrics.stringWidth(
+                        "GAME OVER")) / 2,
+                ALTO / 2);
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        30));
+
+        g.drawString(
+                "Puntaje: " + (partes - 6),
+                220,
+                350);
+    }
+
+    // ==============================
+    // TIMER
+    // ==============================
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        if (jugando) {
+
+            mover();
+
+            revisarComida();
+
+            revisarColisiones();
+        }
+
+        repaint();
+    }
+
+    // ==============================
+    // TECLADO
+    // ==============================
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+
+        switch (e.getKeyCode()) {
+
+            case KeyEvent.VK_LEFT:
+
+                if (direccion != 'R') {
+
+                    direccion = 'L';
+                }
+
+                break;
+
+            case KeyEvent.VK_RIGHT:
+
+                if (direccion != 'L') {
+
+                    direccion = 'R';
+                }
+
+                break;
+
+            case KeyEvent.VK_UP:
+
+                if (direccion != 'D') {
+
+                    direccion = 'U';
+                }
+
+                break;
+
+            case KeyEvent.VK_DOWN:
+
+                if (direccion != 'U') {
+
+                    direccion = 'D';
+                }
+
+                break;
+        }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+
+    }
+
+    // ==============================
+    // MAIN
+    // ==============================
+
+    public static void main(String[] args) {
+
+        JFrame ventana =
+                new JFrame("Snake Game Ingeniería");
+
+        SnakeGame juego = new SnakeGame();
+
+        ventana.add(juego);
+
+        ventana.setDefaultCloseOperation(
+                JFrame.EXIT_ON_CLOSE);
+
+        ventana.setResizable(false);
+
+        ventana.pack();
+
+        ventana.setVisible(true);
+
+        ventana.setLocationRelativeTo(null);
+    }
+}
