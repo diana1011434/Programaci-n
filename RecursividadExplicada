@@ -1,0 +1,112 @@
+import javax.swing.JOptionPane;
+
+public class RecursividadExplicada {
+
+    // ==============================
+    // MAIN
+    // ==============================
+
+    public static void main(String[] args) {
+
+        JOptionPane.showMessageDialog(
+                null,
+                "APRENDIENDO RECURSIVIDAD");
+
+        // ==========================
+        // PEDIR NÚMERO
+        // ==========================
+
+        int numero = Integer.parseInt(
+
+                JOptionPane.showInputDialog(
+                        "Ingrese un número positivo"));
+
+        // ==========================
+        // VALIDAR
+        // ==========================
+
+        if (numero < 0) {
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    "No se permiten negativos");
+
+            return;
+        }
+
+        // ==========================
+        // EJECUTAR
+        // ==========================
+
+        int resultado = factorial(numero);
+
+        JOptionPane.showMessageDialog(
+                null,
+                """
+                =================================
+                RESULTADO FINAL
+                =================================
+                
+                Factorial de """
+                        + numero
+                        + " = "
+                        + resultado);
+    }
+
+    // ==============================
+    // RECURSIVIDAD
+    // ==============================
+
+    public static int factorial(int n) {
+
+        // ==========================
+        // MOSTRAR LLAMADA
+        // ==========================
+
+        JOptionPane.showMessageDialog(
+                null,
+                "Entrando a factorial("
+                        + n + ")");
+
+        // ==========================
+        // CASO BASE
+        // ==========================
+
+        if (n == 0) {
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    """
+                    CASO BASE
+                    
+                    factorial(0) = 1
+                    """);
+
+            return 1;
+        }
+
+        // ==========================
+        // LLAMADA RECURSIVA
+        // ==========================
+
+        int parcial = factorial(n - 1);
+
+        // ==========================
+        // RETORNO
+        // ==========================
+
+        int resultado = n * parcial;
+
+        JOptionPane.showMessageDialog(
+                null,
+                """
+                RETORNANDO
+                
+                factorial("""
+                        + n
+                        + ") = "
+                        + resultado);
+
+        return resultado;
+    }
+}
