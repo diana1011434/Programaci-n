@@ -1,0 +1,314 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.util.Stack;
+
+public class TorresHanoiGrafico extends JPanel
+        implements MouseListener {
+
+    // ==============================
+    // TORRES
+    // ==============================
+
+    /**
+	     * 
+	     */
+	    private static final long serialVersionUID = 1L;
+	Stack<Integer> torreA = new Stack<>();
+    Stack<Integer> torreB = new Stack<>();
+    Stack<Integer> torreC = new Stack<>();
+
+    // ==============================
+    // VARIABLES
+    // ==============================
+
+    int discos = 4;
+
+    Stack<Integer> torreSeleccionada = null;
+
+    String nombreSeleccionado = "";
+
+    int movimientos = 0;
+
+    // ==============================
+    // CONSTRUCTOR
+    // ==============================
+
+    public TorresHanoiGrafico() {
+
+        // ==========================
+        // CARGAR DISCOS
+        // ==========================
+
+        for (int i = discos; i >= 1; i--) {
+
+            torreA.push(i);
+        }
+
+        addMouseListener(this);
+    }
+
+    // ==============================
+    // DIBUJAR
+    // ==============================
+
+    public void paintComponent(Graphics g) {
+
+        super.paintComponent(g);
+
+        setBackground(Color.WHITE);
+
+        // ==========================
+        // BASE
+        // ==========================
+
+        g.setColor(Color.BLACK);
+
+        g.fillRect(50, 500, 500, 20);
+
+        // ==========================
+        // TORRES
+        // ==========================
+
+        g.fillRect(120, 150, 10, 350);
+        g.fillRect(290, 150, 10, 350);
+        g.fillRect(460, 150, 10, 350);
+
+        // ==========================
+        // NOMBRES
+        // ==========================
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        20));
+
+        g.drawString("A", 115, 540);
+        g.drawString("B", 285, 540);
+        g.drawString("C", 455, 540);
+
+        // ==========================
+        // MOVIMIENTOS
+        // ==========================
+
+        g.drawString(
+                "Movimientos: " + movimientos,
+                200,
+                50);
+
+        // ==========================
+        // DISCOS
+        // ==========================
+
+        dibujarTorre(g, torreA, 125);
+        dibujarTorre(g, torreB, 295);
+        dibujarTorre(g, torreC, 465);
+    }
+
+    // ==============================
+    // DIBUJAR DISCOS
+    // ==============================
+
+    public void dibujarTorre(
+            Graphics g,
+            Stack<Integer> torre,
+            int xCentro) {
+
+        for (int i = 0; i < torre.size(); i++) {
+
+            int disco = torre.get(i);
+
+            int ancho = disco * 40;
+
+            int y =
+                    500 - ((i + 1) * 35);
+
+            g.setColor(
+                    new Color(
+                            40 * disco,
+                            70,
+                            220 - 20 * disco));
+
+            g.fillRoundRect(
+                    xCentro - ancho / 2,
+                    y,
+                    ancho,
+                    30,
+                    15,
+                    15);
+
+            g.setColor(Color.BLACK);
+
+            g.drawRoundRect(
+                    xCentro - ancho / 2,
+                    y,
+                    ancho,
+                    30,
+                    15,
+                    15);
+        }
+    }
+
+    // ==============================
+    // OBTENER TORRE
+    // ==============================
+
+    public Stack<Integer> obtenerTorre(
+            int x) {
+
+        if (x >= 70 && x <= 170) {
+
+            nombreSeleccionado = "A";
+
+            return torreA;
+        }
+
+        if (x >= 240 && x <= 340) {
+
+            nombreSeleccionado = "B";
+
+            return torreB;
+        }
+
+        if (x >= 410 && x <= 510) {
+
+            nombreSeleccionado = "C";
+
+            return torreC;
+        }
+
+        return null;
+    }
+
+    // ==============================
+    // MOVER DISCOS
+    // ==============================
+
+    public void moverDisco(
+            Stack<Integer> origen,
+            Stack<Integer> destino) {
+
+        if (origen == null
+                || destino == null) {
+
+            return;
+        }
+
+        if (origen.isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    "La torre está vacía");
+
+            return;
+        }
+
+        int disco = origen.peek();
+
+        // VALIDAR REGLAS
+
+        if (destino.isEmpty()
+                || disco < destino.peek()) {
+
+            destino.push(origen.pop());
+
+            movimientos++;
+
+            repaint();
+
+            verificarVictoria();
+
+        } else {
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Movimiento inválido");
+        }
+    }
+
+    // ==============================
+    // VERIFICAR VICTORIA
+    // ==============================
+
+    public void verificarVictoria() {
+
+        if (torreC.size() == discos) {
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    "¡GANASTE!\n"
+                    + "Movimientos: "
+                    + movimientos);
+        }
+    }
+
+    // ==============================
+    // MOUSE CLICK
+    // ==============================
+
+    @Override
+    public void mouseClicked(MouseEvent e) {
+
+        Stack<Integer> torreClick =
+                obtenerTorre(e.getX());
+
+        if (torreSeleccionada == null) {
+
+            torreSeleccionada = torreClick;
+
+        } else {
+
+            moverDisco(
+                    torreSeleccionada,
+                    torreClick);
+
+            torreSeleccionada = null;
+        }
+    }
+
+    @Override
+    public void mousePressed(MouseEvent e) {
+
+    }
+
+    @Override
+    public void mouseReleased(MouseEvent e) {
+
+    }
+
+    @Override
+    public void mouseEntered(MouseEvent e) {
+
+    }
+
+    @Override
+    public void mouseExited(MouseEvent e) {
+
+    }
+
+    // ==============================
+    // MAIN
+    // ==============================
+
+    public static void main(String[] args) {
+
+        JFrame ventana =
+                new JFrame(
+                        "Torres de Hanoi - Jugador");
+
+        TorresHanoiGrafico juego =
+                new TorresHanoiGrafico();
+
+        ventana.add(juego);
+
+        ventana.setSize(620, 620);
+
+        ventana.setDefaultCloseOperation(
+                JFrame.EXIT_ON_CLOSE);
+
+        ventana.setVisible(true);
+
+        ventana.setLocationRelativeTo(null);
+    }
+}
