@@ -1,0 +1,500 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+/*
+=========================================
+VIDEO ANIMADO EN JAVA
+EXPLICANDO RECURSIVIDAD
+=========================================
+
+TEMAS:
+✔ Recursividad
+✔ Programación gráfica
+✔ Animaciones
+✔ Swing
+✔ Temporizador
+✔ Factorial
+✔ Fibonacci
+✔ Torres de Hanoi
+
+IMPORTANTE:
+NO usar module-info.java
+NO usar package
+=========================================
+*/
+
+public class VideoRecursividad extends JPanel
+        implements ActionListener {
+
+    // =================================
+    // VARIABLES
+    // =================================
+
+    Timer timer;
+
+    int escena = 0;
+
+    int contador = 0;
+
+    // =================================
+    // CONSTRUCTOR
+    // =================================
+
+    public VideoRecursividad() {
+
+        timer = new Timer(3000, this);
+
+        timer.start();
+    }
+
+    // =================================
+    // DIBUJAR
+    // =================================
+
+    public void paintComponent(Graphics g) {
+
+        super.paintComponent(g);
+
+        setBackground(Color.BLACK);
+
+        switch (escena) {
+
+            case 0:
+                portada(g);
+                break;
+
+            case 1:
+                definicion(g);
+                break;
+
+            case 2:
+                factorial(g);
+                break;
+
+            case 3:
+                pila(g);
+                break;
+
+            case 4:
+                fibonacci(g);
+                break;
+
+            case 5:
+                hanoi(g);
+                break;
+
+            case 6:
+                aplicaciones(g);
+                break;
+
+            case 7:
+                finalVideo(g);
+                break;
+        }
+    }
+
+    // =================================
+    // ESCENA 1
+    // =================================
+
+    public void portada(Graphics g) {
+
+        g.setColor(Color.GREEN);
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        40));
+
+        g.drawString(
+                "RECURSIVIDAD",
+                180,
+                200);
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.PLAIN,
+                        25));
+
+        g.drawString(
+                "Ingeniería de Sistemas",
+                180,
+                300);
+
+        g.drawString(
+                "Java + Algoritmos",
+                220,
+                350);
+    }
+
+    // =================================
+    // ESCENA 2
+    // =================================
+
+    public void definicion(Graphics g) {
+
+        g.setColor(Color.CYAN);
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        30));
+
+        g.drawString(
+                "¿Qué es la recursividad?",
+                120,
+                120);
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.PLAIN,
+                        24));
+
+        g.drawString(
+                "Un método que se llama",
+                150,
+                250);
+
+        g.drawString(
+                "a sí mismo.",
+                250,
+                300);
+
+        g.setColor(Color.YELLOW);
+
+        g.drawOval(240, 340, 120, 120);
+
+        g.drawString(
+                "FUNCIÓN",
+                240,
+                410);
+    }
+
+    // =================================
+    // ESCENA 3
+    // =================================
+
+    public void factorial(Graphics g) {
+
+        g.setColor(Color.ORANGE);
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        32));
+
+        g.drawString(
+                "FACTORIAL",
+                220,
+                100);
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.PLAIN,
+                        28));
+
+        g.drawString(
+                "5! = 5 × 4 × 3 × 2 × 1",
+                150,
+                220);
+
+        g.setColor(Color.GREEN);
+
+        g.drawString(
+                "5! = 120",
+                240,
+                320);
+
+        g.setColor(Color.WHITE);
+
+        g.drawString(
+                "F(n) = n × F(n-1)",
+                180,
+                430);
+    }
+
+    // =================================
+    // ESCENA 4
+    // =================================
+
+    public void pila(Graphics g) {
+
+        g.setColor(Color.PINK);
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        30));
+
+        g.drawString(
+                "PILA DE LLAMADAS",
+                150,
+                100);
+
+        g.setColor(Color.GREEN);
+
+        int y = 180;
+
+        for (int i = 5; i >= 0; i--) {
+
+            g.fillRect(220, y, 180, 40);
+
+            g.setColor(Color.BLACK);
+
+            g.drawString(
+                    "factorial(" + i + ")",
+                    240,
+                    y + 28);
+
+            g.setColor(Color.GREEN);
+
+            y += 45;
+        }
+    }
+
+    // =================================
+    // ESCENA 5
+    // =================================
+
+    public void fibonacci(Graphics g) {
+
+        g.setColor(Color.YELLOW);
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        30));
+
+        g.drawString(
+                "FIBONACCI",
+                220,
+                100);
+
+        g.setColor(Color.WHITE);
+
+        g.drawString(
+                "F(5)",
+                300,
+                170);
+
+        g.drawLine(300, 180, 220, 250);
+        g.drawLine(300, 180, 380, 250);
+
+        g.drawString(
+                "F(4)",
+                200,
+                280);
+
+        g.drawString(
+                "F(3)",
+                380,
+                280);
+
+        g.drawLine(200, 290, 150, 360);
+        g.drawLine(200, 290, 250, 360);
+
+        g.drawString(
+                "F(3)",
+                130,
+                390);
+
+        g.drawString(
+                "F(2)",
+                250,
+                390);
+    }
+
+    // =================================
+    // ESCENA 6
+    // =================================
+
+    public void hanoi(Graphics g) {
+
+        g.setColor(Color.CYAN);
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        30));
+
+        g.drawString(
+                "TORRES DE HANOI",
+                140,
+                80);
+
+        // BASE
+
+        g.setColor(Color.WHITE);
+
+        g.fillRect(100, 450, 400, 10);
+
+        // TORRES
+
+        g.fillRect(150, 200, 10, 250);
+        g.fillRect(300, 200, 10, 250);
+        g.fillRect(450, 200, 10, 250);
+
+        // DISCOS
+
+        g.setColor(Color.RED);
+
+        g.fillRect(110, 420, 90, 20);
+
+        g.setColor(Color.GREEN);
+
+        g.fillRect(120, 390, 70, 20);
+
+        g.setColor(Color.YELLOW);
+
+        g.fillRect(130, 360, 50, 20);
+
+        g.setColor(Color.WHITE);
+
+        g.drawString(
+                "T(n)=2T(n-1)+1",
+                180,
+                150);
+    }
+
+    // =================================
+    // ESCENA 7
+    // =================================
+
+    public void aplicaciones(Graphics g) {
+
+        g.setColor(Color.GREEN);
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        30));
+
+        g.drawString(
+                "APLICACIONES",
+                190,
+                90);
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.PLAIN,
+                        25));
+
+        g.drawString(
+                "✔ Inteligencia Artificial",
+                120,
+                180);
+
+        g.drawString(
+                "✔ Videojuegos",
+                120,
+                240);
+
+        g.drawString(
+                "✔ Árboles Binarios",
+                120,
+                300);
+
+        g.drawString(
+                "✔ Algoritmos",
+                120,
+                360);
+
+        g.drawString(
+                "✔ Backtracking",
+                120,
+                420);
+    }
+
+    // =================================
+    // ESCENA FINAL
+    // =================================
+
+    public void finalVideo(Graphics g) {
+
+        g.setColor(Color.ORANGE);
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        35));
+
+        g.drawString(
+                "LA RECURSIVIDAD",
+                130,
+                220);
+
+        g.drawString(
+                "DIVIDE PROBLEMAS",
+                100,
+                300);
+
+        g.drawString(
+                "PARA RESOLVERLOS",
+                90,
+                380);
+
+        g.setColor(Color.GREEN);
+
+        g.drawString(
+                "EN PEQUEÑAS PARTES",
+                70,
+                460);
+    }
+
+    // =================================
+    // TIMER
+    // =================================
+
+    @Override
+    public void actionPerformed(
+            ActionEvent e) {
+
+        escena++;
+
+        if (escena > 7) {
+
+            escena = 0;
+        }
+
+        repaint();
+    }
+
+    // =================================
+    // MAIN
+    // =================================
+
+    public static void main(String[] args) {
+
+        JFrame ventana =
+                new JFrame(
+                        "Video Recursividad");
+
+        VideoRecursividad panel =
+                new VideoRecursividad();
+
+        ventana.add(panel);
+
+        ventana.setSize(700, 600);
+
+        ventana.setDefaultCloseOperation(
+                JFrame.EXIT_ON_CLOSE);
+
+        ventana.setVisible(true);
+
+        ventana.setLocationRelativeTo(null);
+    }
+}
