@@ -1,0 +1,361 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.util.ArrayList;
+import java.util.Random;
+
+public class JuegoMagico extends JPanel
+        implements ActionListener, KeyListener {
+
+    // =============================
+    // VARIABLES
+    // =============================
+
+    /**
+	     * 
+	     */
+	    private static final long serialVersionUID = 1L;
+	int jugadorX = 350;
+    int jugadorY = 500;
+
+    int velocidad = 15;
+
+    Timer timer;
+
+    ArrayList<Rectangle> enemigos =
+            new ArrayList<>();
+
+    ArrayList<Rectangle> poderes =
+            new ArrayList<>();
+
+    Random random = new Random();
+
+    int puntos = 0;
+
+    boolean gameOver = false;
+
+    // =============================
+    // CONSTRUCTOR
+    // =============================
+
+    public JuegoMagico() {
+
+        JFrame ventana =
+                new JFrame("Mago Supremo");
+
+        ventana.add(this);
+
+        ventana.setSize(800, 700);
+
+        ventana.setDefaultCloseOperation(
+                JFrame.EXIT_ON_CLOSE);
+
+        ventana.setVisible(true);
+
+        ventana.addKeyListener(this);
+
+        timer = new Timer(40, this);
+
+        timer.start();
+
+        generarEnemigos();
+    }
+
+    // =============================
+    // GENERAR ENEMIGOS
+    // =============================
+
+    public void generarEnemigos() {
+
+        for(int i = 0; i < 5; i++) {
+
+            enemigos.add(
+                    new Rectangle(
+                            random.nextInt(700),
+                            random.nextInt(300),
+                            50,
+                            50));
+        }
+    }
+
+    // =============================
+    // DIBUJAR
+    // =============================
+
+    public void paintComponent(Graphics g) {
+
+        super.paintComponent(g);
+
+        // FONDO
+
+        setBackground(Color.BLACK);
+
+        // =========================
+        // ESTRELLAS
+        // =========================
+
+        g.setColor(Color.WHITE);
+
+        for(int i = 0; i < 100; i++) {
+
+            g.fillOval(
+                    random.nextInt(800),
+                    random.nextInt(700),
+                    2,
+                    2);
+        }
+
+        // =========================
+        // JUGADOR MAGO
+        // =========================
+
+        g.setColor(Color.CYAN);
+
+        g.fillOval(jugadorX,
+                jugadorY,
+                60,
+                60);
+
+        g.setColor(Color.BLUE);
+
+        g.fillRect(jugadorX + 20,
+                jugadorY - 30,
+                20,
+                40);
+
+        // =========================
+        // ENEMIGOS
+        // =========================
+
+        g.setColor(Color.RED);
+
+        for(Rectangle enemigo : enemigos) {
+
+            g.fillRect(
+                    enemigo.x,
+                    enemigo.y,
+                    enemigo.width,
+                    enemigo.height);
+        }
+
+        // =========================
+        // PODERES
+        // =========================
+
+        g.setColor(Color.GREEN);
+
+        for(Rectangle poder : poderes) {
+
+            g.fillOval(
+                    poder.x,
+                    poder.y,
+                    poder.width,
+                    poder.height);
+        }
+
+        // =========================
+        // TEXTO
+        // =========================
+
+        g.setColor(Color.YELLOW);
+
+        g.setFont(
+                new Font(
+                        "Arial",
+                        Font.BOLD,
+                        24));
+
+        g.drawString(
+                "Puntos: " + puntos,
+                20,
+                40);
+
+        g.drawString(
+                "ESPACIO = Magia",
+                520,
+                40);
+
+        // =========================
+        // GAME OVER
+        // =========================
+
+        if(gameOver) {
+
+            g.setColor(Color.WHITE);
+
+            g.setFont(
+                    new Font(
+                            "Arial",
+                            Font.BOLD,
+                            50));
+
+            g.drawString(
+                    "GAME OVER",
+                    220,
+                    300);
+        }
+    }
+
+    // =============================
+    // ACTUALIZAR
+    // =============================
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        if(!gameOver) {
+
+            moverPoderes();
+
+            moverEnemigos();
+
+            colisiones();
+        }
+
+        repaint();
+    }
+
+    // =============================
+    // MOVER PODERES
+    // =============================
+
+    public void moverPoderes() {
+
+        for(int i = 0;
+            i < poderes.size();
+            i++) {
+
+            poderes.get(i).y -= 15;
+        }
+    }
+
+    // =============================
+    // MOVER ENEMIGOS
+    // =============================
+
+    public void moverEnemigos() {
+
+        for(Rectangle enemigo : enemigos) {
+
+            enemigo.y += 3;
+
+            if(enemigo.y > 700) {
+
+                enemigo.y = 0;
+
+                enemigo.x = random.nextInt(700);
+            }
+        }
+    }
+
+    // =============================
+    // COLISIONES
+    // =============================
+
+    public void colisiones() {
+
+        Rectangle jugador =
+                new Rectangle(
+                        jugadorX,
+                        jugadorY,
+                        60,
+                        60);
+
+        // JUGADOR VS ENEMIGO
+
+        for(Rectangle enemigo : enemigos) {
+
+            if(jugador.intersects(enemigo)) {
+
+                gameOver = true;
+            }
+        }
+
+        // PODER VS ENEMIGO
+
+        for(int i = 0;
+            i < poderes.size();
+            i++) {
+
+            Rectangle poder = poderes.get(i);
+
+            for(int j = 0;
+                j < enemigos.size();
+                j++) {
+
+                Rectangle enemigo = enemigos.get(j);
+
+                if(poder.intersects(enemigo)) {
+
+                    puntos += 10;
+
+                    enemigo.x = random.nextInt(700);
+                    enemigo.y = 0;
+
+                    poder.y = -100;
+                }
+            }
+        }
+    }
+
+    // =============================
+    // TECLADO
+    // =============================
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+
+        if(e.getKeyCode() == KeyEvent.VK_LEFT) {
+
+            jugadorX -= velocidad;
+        }
+
+        if(e.getKeyCode() == KeyEvent.VK_RIGHT) {
+
+            jugadorX += velocidad;
+        }
+
+        if(e.getKeyCode() == KeyEvent.VK_UP) {
+
+            jugadorY -= velocidad;
+        }
+
+        if(e.getKeyCode() == KeyEvent.VK_DOWN) {
+
+            jugadorY += velocidad;
+        }
+
+        // =========================
+        // DISPARO MÁGICO
+        // =========================
+
+        if(e.getKeyCode() == KeyEvent.VK_SPACE) {
+
+            poderes.add(
+                    new Rectangle(
+                            jugadorX + 20,
+                            jugadorY,
+                            20,
+                            20));
+        }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+
+    }
+
+    // =============================
+    // MAIN
+    // =============================
+
+    public static void main(String[] args) {
+
+        new JuegoMagico();
+    }
+}
