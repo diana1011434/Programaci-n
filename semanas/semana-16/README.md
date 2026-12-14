@@ -42,6 +42,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 - [Ejemplo de proyecto: EcoGest](../../material/semana-16/ejemplo-proyecto-ecogest.pdf) (PDF, 2.1 MB)
 - [Idea de proyecto: laberinto recursivo con interfaz gráfica](../../material/semana-16/laberinto-recursivo.pdf) (PDF, 3.9 MB)
 
+## Programa completo en Java: Laberinto con backtracking
+
+Genera un laberinto nuevo con recursión (excavando pasillos al azar) y lo resuelve con backtracking: prueba un camino y, si llega a un callejón sin salida, retrocede. El camino final queda en verde y los intentos fallidos en rosado.
+
+![Laberinto con backtracking](../../java/semana-16/LaberintoRecursivo.png)
+
+Código: [LaberintoRecursivo.java](../../java/semana-16/LaberintoRecursivo.java)
+
+Para ejecutarlo: `java LaberintoRecursivo.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Cambia el orden en que se prueban las direcciones y compara cuántas casillas se exploran.
+2. Permite hacer clic para poner la salida en otra casilla.
+3. Cuenta la longitud del camino final.
+4. Agrega un modo en que el usuario recorra el laberinto con las flechas del teclado.
+
 ## Explicación
 
 ### Torres de Hanói

@@ -38,6 +38,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 - **Clasificación de triage:** Urgencias clasifica pacientes con condiciones anidadas: primero si respira, luego el pulso, luego el dolor.
 - **Facturación por estrato:** El valor de la luz en Colombia depende del estrato (switch) y del consumo (if anidado).
 
+## Programa completo en Java: Máquina expendedora
+
+Inserta monedas, escribe el código del producto (A1, B3…) y compra. El código se procesa con un switch y la compra se valida con condicionales anidados: ¿existe el producto?, ¿hay unidades?, ¿alcanza el dinero? Si sobra, la máquina da el cambio.
+
+![Máquina expendedora](../../java/semana-06/MaquinaExpendedora.png)
+
+Código: [MaquinaExpendedora.java](../../java/semana-06/MaquinaExpendedora.java)
+
+Para ejecutarlo: `java MaquinaExpendedora.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Muestra el cambio en monedas de $1000, $500, $200, $100 y $50 usando división y residuo.
+2. Agrega un modo administrador (código 99) para reponer las unidades de un producto.
+3. Lleva la cuenta del dinero recaudado y del producto más vendido.
+4. Reescribe el switch con la forma tradicional (case: … break;) y compara.
+
 ## Explicación
 
 ### Anidar con cuidado

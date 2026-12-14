@@ -42,6 +42,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 
 - [Taller: arreglos, matrices, cadenas y ciclos](../../material/semana-12/taller-arreglos-matrices-cadenas.pdf) (PDF, 0.1 MB)
 
+## Programa completo en Java: El juego de la vida
+
+Una matriz de células vivas y muertas que evoluciona sola: en cada generación se recorre la matriz, se cuentan los 8 vecinos de cada celda y se llena una matriz nueva con las reglas de Conway. Haz clic para dar vida a una célula.
+
+![El juego de la vida](../../java/semana-12/JuegoDeLaVida.png)
+
+Código: [JuegoDeLaVida.java](../../java/semana-12/JuegoDeLaVida.java)
+
+Para ejecutarlo: `java JuegoDeLaVida.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Explica por qué se necesita una matriz nueva y no se puede modificar la misma mientras se recorre.
+2. Agrega un contador de células que nacen y mueren en cada generación.
+3. Cambia las reglas (por ejemplo, nace con 3 o 6 vecinos) y describe qué pasa.
+4. Agrega botones para dibujar figuras conocidas: bloque, parpadeador y nave.
+
 ## Explicación
 
 ### Transpuesta

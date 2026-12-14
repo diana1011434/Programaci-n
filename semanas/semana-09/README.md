@@ -42,6 +42,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 
 - [Taller de arreglos e instrucciones repetitivas](../../material/semana-09/taller-arreglos.pdf) (PDF, 1.0 MB)
 
+## Programa completo en Java: Búsqueda, conteo e inversión de un arreglo
+
+Escribe un valor y mira cómo la búsqueda secuencial recorre el arreglo casilla por casilla, contando comparaciones. También puedes contar cuántas veces aparece un valor e invertir el arreglo intercambiando los extremos.
+
+![Búsqueda, conteo e inversión de un arreglo](../../java/semana-09/BuscadorArreglo.png)
+
+Código: [BuscadorArreglo.java](../../java/semana-09/BuscadorArreglo.java)
+
+Para ejecutarlo: `java BuscadorArreglo.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega un botón para ordenar el arreglo y luego implementa la búsqueda binaria animada.
+2. Agrega las operaciones suma, máximo y "eliminar duplicados".
+3. Cuenta cuántas comparaciones hace la búsqueda en el peor caso y en el promedio.
+4. Agrega la rotación del arreglo una posición a la derecha.
+
 ## Explicación
 
 ### Búsqueda lineal

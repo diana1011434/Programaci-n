@@ -46,6 +46,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 - [Taller sesión 1: problema, algoritmo, lenguaje y datos](../../material/semana-01/taller-sesion-1.pdf) (PDF, 0.2 MB)
 - [Enunciado del proyecto: inventario BiblioPoli](../../material/semana-01/proyecto-bibliopoli.pdf) (PDF, 0.1 MB)
 
+## Programa completo en Java: Algoritmo para el robot
+
+Arma una secuencia de instrucciones (avanzar, girar a la derecha, girar a la izquierda) para que el robot llegue a la estrella sin chocar. El programa ejecuta tu algoritmo paso a paso y te dice en qué instrucción falló.
+
+![Algoritmo para el robot](../../java/semana-01/RobotAlgoritmo.png)
+
+Código: [RobotAlgoritmo.java](../../java/semana-01/RobotAlgoritmo.java)
+
+Para ejecutarlo: `java RobotAlgoritmo.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Termina el algoritmo de ejemplo para que el robot llegue a la meta con la menor cantidad de instrucciones.
+2. Agrega la instrucción REPETIR 3 AVANZAR para escribir algoritmos más cortos.
+3. Cuenta los pasos y muestra un puntaje: menos instrucciones, más puntos.
+4. Agrega un segundo mapa y un botón para cambiar de nivel.
+
 ## Explicación
 
 ### Problema

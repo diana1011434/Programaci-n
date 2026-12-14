@@ -38,6 +38,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 - **Notas de un curso:** Las 30 notas de un grupo se guardan en un arreglo para calcular promedio, máxima y cuántos aprobaron.
 - **Lecturas de un sensor:** Una estación meteorológica guarda las 24 temperaturas del día en un arreglo y luego calcula estadísticas.
 
+## Programa completo en Java: Registro de temperaturas
+
+Guarda las temperaturas de 14 días en un arreglo double[] y, con ciclos for, calcula el promedio, la máxima, la mínima y cuántos días superaron el promedio. El resultado se ve como gráfico de barras; haz clic en una barra para cambiar su valor.
+
+![Registro de temperaturas](../../java/semana-08/RegistroTemperaturas.png)
+
+Código: [RegistroTemperaturas.java](../../java/semana-08/RegistroTemperaturas.java)
+
+Para ejecutarlo: `java RegistroTemperaturas.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega la moda: la temperatura que más se repite (redondeando a entero).
+2. Calcula la diferencia entre días consecutivos y marca el mayor cambio.
+3. Permite elegir cuántos días tiene el registro (7, 14 o 30).
+4. Muestra las temperaturas también en grados Fahrenheit con un segundo arreglo.
+
 ## Explicación
 
 ### for

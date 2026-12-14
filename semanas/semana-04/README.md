@@ -42,6 +42,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 
 - [Casos de uso: modelado, métodos y condicionales](../../material/semana-04/casos-de-uso-modelado.pdf) (PDF, 0.3 MB)
 
+## Programa completo en Java: Liquidador de nómina con métodos
+
+Liquida la nómina de un empleado: cada cálculo (hora extra, auxilio de transporte, salud, pensión, neto) es un método independiente, y las precondiciones se validan antes de calcular. Si una no se cumple, el programa lo explica.
+
+![Liquidador de nómina con métodos](../../java/semana-04/NominaMetodos.png)
+
+Código: [NominaMetodos.java](../../java/semana-04/NominaMetodos.java)
+
+Para ejecutarlo: `java NominaMetodos.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega el método recargoNocturno(salario, horas) con un recargo del 35 %.
+2. Agrega la deducción de fondo de solidaridad (1 %) para salarios de 4 o más salarios mínimos.
+3. Escribe la precondición y la poscondición de cada método como comentario y valídalas.
+4. Permite liquidar a varios empleados y muestra el total de la nómina.
+
 ## Explicación
 
 ### Especificación

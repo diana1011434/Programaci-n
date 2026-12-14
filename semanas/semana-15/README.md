@@ -41,6 +41,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 
 - [Recursividad en Java](../../material/semana-15/recursividad.pdf) (PDF, 0.2 MB)
 
+## Programa completo en Java: Torres de Hanói
+
+Elige cuántos discos y el método recursivo hanoi(n, origen, destino, auxiliar) genera los movimientos; la animación los muestra uno por uno. Comprueba que para n discos se necesitan 2^n − 1 movimientos.
+
+![Torres de Hanói](../../java/semana-15/TorresDeHanoi.png)
+
+Código: [TorresDeHanoi.java](../../java/semana-15/TorresDeHanoi.java)
+
+Para ejecutarlo: `java TorresDeHanoi.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Permite jugar a mano: clic en una torre de origen y luego en la de destino, validando que no se ponga un disco grande sobre uno pequeño.
+2. Muestra al lado la lista de movimientos (A → C, A → B, …).
+3. Escribe la relación de recurrencia y calcula cuánto tardaría con 64 discos a un movimiento por segundo.
+4. Cuenta las llamadas recursivas y compáralas con los movimientos.
+
 ## Explicación
 
 ### Tres pasos

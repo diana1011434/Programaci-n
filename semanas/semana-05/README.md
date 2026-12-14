@@ -44,6 +44,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 - [Entradas, operaciones y estructuras de decisión](../../material/semana-05/entradas-y-decisiones.pdf) (PDF, 2.1 MB)
 - [Árboles de decisión](../../material/semana-05/arboles-de-decision.pdf) (PDF, 3.8 MB)
 
+## Programa completo en Java: Árbol de decisión del IMC
+
+Mueve los controles de peso y estatura: el programa calcula el índice de masa corporal y lo clasifica con if / else if / else. El árbol de decisión se dibuja y se resalta el camino que tomó el programa y la línea de código que se ejecutó.
+
+![Árbol de decisión del IMC](../../java/semana-05/SemaforoIMC.png)
+
+Código: [SemaforoIMC.java](../../java/semana-05/SemaforoIMC.java)
+
+Para ejecutarlo: `java SemaforoIMC.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega la categoría "Obesidad grado II" para un IMC de 35 o más.
+2. Muestra cuántos kilos debería bajar o subir la persona para llegar al rango normal.
+3. Cambia el árbol para que primero pregunte si el IMC es menor que 25 y compara cuántas preguntas se hacen.
+4. Agrega un campo de edad y da un mensaje distinto para menores de 18 años.
+
 ## Explicación
 
 ### Árbol de decisión

@@ -42,6 +42,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 
 - [Laboratorio: cadenas y recursión](../../material/semana-14/laboratorio-cadenas-y-recursion.pdf) (PDF, 4.7 MB)
 
+## Programa completo en Java: Palíndromo recursivo
+
+Escribe una frase y el programa verifica si es palíndromo con un método recursivo. La pila de llamadas se dibuja: cada llamada compara el primer y el último carácter y se llama de nuevo con el centro, hasta llegar al caso base.
+
+![Palíndromo recursivo](../../java/semana-14/PalindromoRecursivo.png)
+
+Código: [PalindromoRecursivo.java](../../java/semana-14/PalindromoRecursivo.java)
+
+Para ejecutarlo: `java PalindromoRecursivo.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Escribe una versión recursiva que invierta la cadena y compárala con la original.
+2. Cuenta las vocales de una frase con un método recursivo.
+3. Implementa la versión iterativa con un ciclo y compara cuál es más clara.
+4. Muestra la relación de recurrencia T(n) = T(n - 2) + 1 y calcula cuántas llamadas hace para n letras.
+
 ## Explicación
 
 ### Relación de recurrencia

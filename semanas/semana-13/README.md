@@ -42,6 +42,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 
 - [Cadenas de texto: la clase String](../../material/semana-13/cadenas-string.pdf) (PDF, 0.3 MB)
 
+## Programa completo en Java: El ahorcado
+
+Adivina la palabra letra por letra antes de completar el dibujo. La palabra secreta es un String y el avance se arma con un StringBuilder; el programa usa charAt, indexOf, contains, length y repeat.
+
+![El ahorcado](../../java/semana-13/Ahorcado.png)
+
+Código: [Ahorcado.java](../../java/semana-13/Ahorcado.java)
+
+Para ejecutarlo: `java Ahorcado.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega categorías de palabras (lenguajes, estructuras, comandos) y muestra la categoría como pista.
+2. Permite escribir la palabra completa para arriesgar.
+3. Lee las palabras desde un String separado por comas usando split.
+4. Acepta letras con tilde y la Ñ.
+
 ## Explicación
 
 ### Recorrer

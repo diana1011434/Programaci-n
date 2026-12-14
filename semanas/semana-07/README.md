@@ -42,6 +42,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 
 - [Laboratorio: estructuras de control](../../material/semana-07/laboratorio-estructuras-de-control.pdf) (PDF, 0.2 MB)
 
+## Programa completo en Java: Adivina el número
+
+El programa piensa un número del 1 al 100 y tienes 7 intentos para adivinarlo con pistas de "mayor" o "menor". Con el botón del computador, un ciclo do-while lo adivina solo, partiendo el rango por la mitad. Cada intento se dibuja en la recta numérica.
+
+![Adivina el número](../../java/semana-07/AdivinaNumero.png)
+
+Código: [AdivinaNumero.java](../../java/semana-07/AdivinaNumero.java)
+
+Para ejecutarlo: `java AdivinaNumero.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega niveles de dificultad que cambien el rango (1 a 50, 1 a 100, 1 a 1000) y los intentos.
+2. Explica por qué el computador nunca necesita más de 7 intentos para 100 números.
+3. Guarda el mejor puntaje (menos intentos) mientras el programa esté abierto.
+4. Cambia el do-while del computador por un while y verifica que funcione igual.
+
 ## Explicación
 
 ### while

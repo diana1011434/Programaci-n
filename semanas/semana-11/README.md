@@ -43,6 +43,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 
 - [Laboratorio: matrices y cadenas](../../material/semana-11/laboratorio-matrices-y-cadenas.pdf) (PDF, 0.3 MB)
 
+## Programa completo en Java: Triqui con una matriz
+
+Juego de triqui (tres en línea) para dos jugadores. El tablero es una matriz char[3][3] que se muestra a la derecha mientras juegas, y el ganador se revisa recorriendo filas, columnas y diagonales.
+
+![Triqui con una matriz](../../java/semana-11/Triqui.png)
+
+Código: [Triqui.java](../../java/semana-11/Triqui.java)
+
+Para ejecutarlo: `java Triqui.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega un jugador computador que elija una casilla libre al azar.
+2. Mejora al computador: que gane si puede y que bloquee si el rival está por ganar.
+3. Generaliza el tablero a N×N (por ejemplo 4×4, cuatro en línea).
+4. Muestra en qué fila, columna o diagonal se ganó.
+
 ## Explicación
 
 ### Matriz

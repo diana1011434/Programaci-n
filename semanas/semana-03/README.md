@@ -44,6 +44,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 - [De los planos al código: tipos, operadores y transformación](../../material/semana-03/tipos-y-operadores.pdf) (PDF, 2.2 MB)
 - [Laboratorio práctico: de la salida a la lógica matemática](../../material/semana-03/laboratorio-salida-y-logica.pdf) (PDF, 2.0 MB)
 
+## Programa completo en Java: Calculadora de operadores
+
+Escribe dos números enteros y obtén el resultado de todos los operadores de Java: aritméticos, residuo, relacionales y lógicos. Muestra la diferencia entre división entera y real, y el efecto del casting y la precedencia.
+
+![Calculadora de operadores](../../java/semana-03/CalculadoraOperadores.png)
+
+Código: [CalculadoraOperadores.java](../../java/semana-03/CalculadoraOperadores.java)
+
+Para ejecutarlo: `java CalculadoraOperadores.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Agrega los operadores de asignación compuesta (+=, -=, *=, /=) y muestra el valor de la variable después de cada uno.
+2. Agrega una sección con Math.pow, Math.sqrt y Math.abs.
+3. Detecta si el resultado de a * b se desborda usando Math.multiplyExact y atrapando la excepción.
+4. Cambia los campos para aceptar números double y compara los resultados.
+
 ## Explicación
 
 ### Operadores

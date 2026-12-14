@@ -48,6 +48,23 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 - [Descargar Apache NetBeans](https://netbeans.apache.org/front/main/download/) (enlace oficial)
 - [Compilador de Java en línea (sin instalar nada)](https://onecompiler.com/java) (enlace oficial)
 
+## Programa completo en Java: Los tipos primitivos por dentro
+
+Escribe un número entero y observa cómo lo guarda cada tipo primitivo de Java: cuántos bytes ocupa, su rango y qué valor queda cuando el número no cabe (desbordamiento).
+
+![Los tipos primitivos por dentro](../../java/semana-02/TiposDeDatos.png)
+
+Código: [TiposDeDatos.java](../../java/semana-02/TiposDeDatos.java)
+
+Para ejecutarlo: `java TiposDeDatos.java` (Java 21 o superior), o pégalo en una clase nueva de Eclipse o NetBeans.
+
+### Retos para ampliar
+
+1. Prueba 128, 32768 y 3.000.000.000 y explica por qué byte, short e int muestran valores negativos.
+2. Agrega una columna con la representación en binario usando Long.toBinaryString.
+3. Agrega el tipo boolean y explica por qué no se puede convertir un número a boolean.
+4. Permite escribir números decimales y muestra qué hace el casting a int.
+
 ## Explicación
 
 ### Lenguajes de alto y bajo nivel
