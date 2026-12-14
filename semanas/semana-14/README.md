@@ -32,6 +32,16 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 | 60 min | Taller de recursión |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Carpetas dentro de carpetas:** Calcular el tamaño de una carpeta que tiene subcarpetas es naturalmente recursivo: el tamaño es la suma del tamaño de sus partes.
+- **Fractales:** Los helechos, los copos de nieve y los árboles generados por computador se dibujan con recursión.
+- **Relaciones de recurrencia:** El interés compuesto, el crecimiento de una población o los pasos de un algoritmo se describen con fórmulas recursivas.
+
+## Material de clase
+
+- [Laboratorio: cadenas y recursión](../../material/semana-14/laboratorio-cadenas-y-recursion.pdf) (PDF, 4.7 MB)
+
 ## Explicación
 
 ### Relación de recurrencia
@@ -49,6 +59,21 @@ Cada llamada queda “en espera” hasta que la siguiente retorna. Al llegar al 
 ### Recursión con cadenas
 
 Invertir “hola” = invertir(“ola”) + “h”. El caso base es la cadena vacía o de un carácter.
+
+## Diagrama: Pila de llamadas de factorial(4)
+
+Cada llamada espera el resultado de la siguiente; el caso base detiene la recursión.
+
+```mermaid
+flowchart TD
+  F4["factorial(4)<br>4 × factorial(3)"] --> F3["factorial(3)<br>3 × factorial(2)"]
+  F3 --> F2["factorial(2)<br>2 × factorial(1)"]
+  F2 --> F1["factorial(1)<br>caso base: 1"]
+  F1 -. "devuelve 1" .-> F2
+  F2 -. "devuelve 2" .-> F3
+  F3 -. "devuelve 6" .-> F4
+  F4 -. "devuelve 24" .-> R(["resultado 24"])
+```
 
 ## Código de ejemplo
 
@@ -76,6 +101,126 @@ public class Recursion {
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Factorial recursivo
+
+n! = n × (n − 1)! y 0! = 1.
+
+```java
+static long factorial(int n) {
+    if (n <= 1) return 1;            // caso base
+    return n * factorial(n - 1);     // caso recursivo
+}
+```
+
+Salida / resultado:
+
+```text
+factorial(5) = 120
+```
+
+### Ejemplo 2: Invertir una cadena recursivamente
+
+El inverso de una cadena es el inverso del resto seguido del primer carácter.
+
+```java
+static String invertir(String s) {
+    if (s.length() <= 1) return s;
+    return invertir(s.substring(1)) + s.charAt(0);
+}
+```
+
+Salida / resultado:
+
+```text
+invertir("hola") = "aloh"
+```
+
+**Por qué funciona:** el problema se reduce en un carácter en cada llamada hasta llegar a una cadena de un carácter.
+
+## Ejercicios de práctica (9)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. ¿Cuáles son las dos partes de toda función recursiva?
+
+<details><summary>Ver solución</summary>
+
+Caso base (detiene la recursión) y caso recursivo (se llama con un problema más pequeño).
+
+</details>
+
+2. Escribe la suma de 1 a n recursiva.
+
+<details><summary>Ver solución</summary>
+
+`return n == 0 ? 0 : n + suma(n - 1);`
+
+</details>
+
+3. ¿Qué pasa si olvidas el caso base?
+
+<details><summary>Ver solución</summary>
+
+Las llamadas nunca terminan y Java lanza StackOverflowError.
+
+</details>
+
+### Intermedio
+
+4. Potencia recursiva: b^e = b × b^(e − 1).
+
+<details><summary>Ver solución</summary>
+
+`return e == 0 ? 1 : b * potencia(b, e - 1);`
+
+</details>
+
+5. Cuenta las apariciones de un carácter en una cadena de forma recursiva.
+
+<details><summary>Ver solución</summary>
+
+`if (s.isEmpty()) return 0; return (s.charAt(0) == c ? 1 : 0) + contar(s.substring(1), c);`
+
+</details>
+
+6. Escribe la relación de recurrencia del número de pasos de factorial: T(n) = T(n − 1) + 1, T(1) = 1. ¿Cuánto vale T(n)?
+
+<details><summary>Ver solución</summary>
+
+T(n) = n.
+
+</details>
+
+### Avanzado
+
+7. Palíndromo recursivo.
+
+<details><summary>Ver solución</summary>
+
+`if (s.length() < 2) return true; return s.charAt(0) == s.charAt(s.length()-1) && pal(s.substring(1, s.length()-1));`
+
+</details>
+
+8. Convierte un número decimal a binario de forma recursiva.
+
+<details><summary>Ver solución</summary>
+
+`return n < 2 ? "" + n : binario(n / 2) + (n % 2);`
+
+</details>
+
+9. Resuelve la recurrencia del interés compuesto: C(0) = capital, C(n) = C(n − 1) × (1 + i). Implementa y compara con la fórmula C × (1 + i)^n.
+
+<details><summary>Ver solución</summary>
+
+Las dos dan el mismo valor; la recursiva hace n llamadas.
+
+</details>
+
 ## Taller en clase
 
 1. Escribe la relación de recurrencia y el método recursivo para: suma de 1 a n, cantidad de dígitos de n, producto de dos números por sumas sucesivas.
@@ -98,6 +243,8 @@ Downey (2020), secciones 4.8 y 4.9. Complementaria: “What is recursion?”, en
 ## Videos y recursos
 
 - [Buscar en YouTube: recursividad java explicacion pila de llamadas](https://www.youtube.com/results?search_query=recursividad+java+explicacion+pila+de+llamadas)
+- [Buscar en YouTube: recursividad java explicacion facil](https://www.youtube.com/results?search_query=recursividad+java+explicacion+facil)
+- [Buscar en YouTube: pila de llamadas recursion](https://www.youtube.com/results?search_query=pila+de+llamadas+recursion)
 
 ## Código en este repositorio
 

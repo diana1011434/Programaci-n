@@ -32,6 +32,12 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 | 60 min | Taller: menú de opciones de una calculadora |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Menús de los cajeros y del IVR:** “Marque 1 para saldo, 2 para transferencias…”: eso es un switch.
+- **Clasificación de triage:** Urgencias clasifica pacientes con condiciones anidadas: primero si respira, luego el pulso, luego el dolor.
+- **Facturación por estrato:** El valor de la luz en Colombia depende del estrato (switch) y del consumo (if anidado).
+
 ## Explicación
 
 ### Anidar con cuidado
@@ -49,6 +55,20 @@ Compara una variable (`int`, `char`, `String`, enum) con valores fijos. Sin `bre
 ### Validación
 
 Nunca confíes en los datos: verifica rangos (una nota entre 0 y 5), formatos y casos especiales antes de procesar. Un buen programa avisa con un mensaje claro.
+
+## Diagrama: Menú con switch
+
+Cada case es una rama; default atrapa lo que no coincide.
+
+```mermaid
+flowchart TD
+  A[/"Leer opción"/] --> S{"opción"}
+  S -- "1" --> O1["Consultar saldo"]
+  S -- "2" --> O2["Depositar"]
+  S -- "3" --> O3["Retirar"]
+  S -- "4" --> O4["Salir"]
+  S -- "otra" --> O5[/"Opción no válida"/]
+```
 
 ## Código de ejemplo
 
@@ -77,6 +97,146 @@ public class Calculadora {
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Calculadora con switch
+
+Lee dos números y un operador (+, -, *, /) y muestra el resultado.
+
+```java
+static double calcular(double a, char op, double b) {
+    return switch (op) {
+        case '+' -> a + b;
+        case '-' -> a - b;
+        case '*' -> a * b;
+        case '/' -> {
+            if (b == 0) throw new ArithmeticException("División por cero");
+            yield a / b;
+        }
+        default -> throw new IllegalArgumentException("Operador no válido: " + op);
+    };
+}
+```
+
+Salida / resultado:
+
+```text
+calcular(8, '/', 2) = 4.0
+```
+
+**Por qué funciona:** el switch con flechas (Java 14+) no necesita break y puede devolver un valor.
+
+### Ejemplo 2: Tipo de triángulo (condicional anidado)
+
+Primero verifica que sea triángulo y, dentro, clasifícalo.
+
+```java
+if (a + b > c && a + c > b && b + c > a) {
+    if (a == b && b == c) System.out.println("Equilátero");
+    else if (a == b || b == c || a == c) System.out.println("Isósceles");
+    else System.out.println("Escaleno");
+} else {
+    System.out.println("No es triángulo");
+}
+```
+
+Salida / resultado:
+
+```text
+(5, 5, 8) -> Isósceles
+```
+
+## Ejercicios de práctica (8)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Lee un número del 1 al 7 y muestra el día de la semana con switch.
+
+<details><summary>Ver solución</summary>
+
+```java
+String dia = switch (n) {
+    case 1 -> "Lunes"; case 2 -> "Martes"; case 3 -> "Miércoles";
+    case 4 -> "Jueves"; case 5 -> "Viernes"; case 6 -> "Sábado";
+    case 7 -> "Domingo"; default -> "No válido";
+};
+```
+
+</details>
+
+2. ¿Qué pasa en un switch clásico (con dos puntos) si olvidas el break?
+
+<details><summary>Ver solución</summary>
+
+Se ejecutan también los case siguientes (fall-through) hasta encontrar un break.
+
+</details>
+
+3. Lee el número del mes y di cuántos días tiene (febrero 28).
+
+<details><summary>Ver solución</summary>
+
+Agrupa en el switch: case 1, 3, 5, 7, 8, 10, 12 → 31; case 4, 6, 9, 11 → 30; case 2 → 28.
+
+</details>
+
+### Intermedio
+
+4. Lee una letra y di si es vocal o consonante usando switch.
+
+<details><summary>Ver solución</summary>
+
+```java
+switch (Character.toLowerCase(c)) {
+    case 'a', 'e', 'i', 'o', 'u' -> System.out.println("Vocal");
+    default -> System.out.println(Character.isLetter(c) ? "Consonante" : "No es letra");
+}
+```
+
+</details>
+
+5. Calcula el valor de la energía: estrato 1 y 2 tienen 50 % y 40 % de subsidio, estrato 3 15 %, 4 nada, 5 y 6 pagan 20 % de contribución.
+
+<details><summary>Ver solución</summary>
+
+```java
+double factor = switch (estrato) {
+    case 1 -> 0.5; case 2 -> 0.6; case 3 -> 0.85; case 4 -> 1.0;
+    case 5, 6 -> 1.2; default -> throw new IllegalArgumentException();
+};
+double pagar = consumo * tarifa * factor;
+```
+
+</details>
+
+6. Convierte una nota numérica a letra: 4.5–5 A, 4–4.4 B, 3.5–3.9 C, 3–3.4 D, menos de 3 F.
+
+<details><summary>Ver solución</summary>
+
+Usa if-else if en orden descendente: if (n >= 4.5) A; else if (n >= 4) B; …
+
+</details>
+
+### Avanzado
+
+7. Escribe un menú de cajero completo (saldo, depositar, retirar, salir) que valide fondos insuficientes y valores negativos.
+
+<details><summary>Ver solución</summary>
+
+Usa un switch dentro de un ciclo do-while (lo verás en la semana 7): la opción 4 termina; retirar valida `valor > 0 && valor <= saldo`.
+
+</details>
+
+8. Lee una fecha y muestra la fecha del día siguiente (considera fin de mes y fin de año, y años bisiestos).
+
+<details><summary>Ver solución</summary>
+
+Calcula los días del mes con switch; si d  12, m = 1 y a++.
+
+</details>
+
 ## Taller en clase
 
 1. Programa que lea el número de un mes y muestre cuántos días tiene (usa switch y considera febrero en año bisiesto).
@@ -100,3 +260,5 @@ Liang (2012), secciones 3.1 a 3.13.
 
 - [Buscar en YouTube: switch java tutorial español](https://www.youtube.com/results?search_query=switch+java+tutorial+español)
 - [Buscar en YouTube: validacion de datos java scanner](https://www.youtube.com/results?search_query=validacion+de+datos+java+scanner)
+- [Buscar en YouTube: switch java ejemplos](https://www.youtube.com/results?search_query=switch+java+ejemplos)
+- [Buscar en YouTube: condicionales anidados java ejercicios](https://www.youtube.com/results?search_query=condicionales+anidados+java+ejercicios)

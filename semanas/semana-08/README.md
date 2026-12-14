@@ -32,6 +32,12 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 | 55 min | Laboratorio de arreglos |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Listas de reproducción:** Spotify guarda las canciones de una lista en una estructura parecida a un arreglo y las recorre con un ciclo.
+- **Notas de un curso:** Las 30 notas de un grupo se guardan en un arreglo para calcular promedio, máxima y cuántos aprobaron.
+- **Lecturas de un sensor:** Una estación meteorológica guarda las 24 temperaturas del día en un arreglo y luego calcula estadísticas.
+
 ## Explicación
 
 ### for
@@ -49,6 +55,29 @@ Colección de tamaño fijo de elementos del **mismo tipo**. `int[] notas = new i
 ### Recorrido
 
 `for (int i = 0; i < a.length; i++)` recorre con índice. El for-each `for (int x : a)` es más corto, pero no permite modificar ni conocer la posición.
+
+## Diagrama: Un arreglo en memoria
+
+Los índices empiezan en 0 y terminan en length − 1.
+
+```mermaid
+flowchart LR
+  subgraph notas["double[] notas = new double[5]"]
+    direction LR
+    A["3.5<br>[0]"] --- B["4.2<br>[1]"] --- C["2.8<br>[2]"] --- D["5.0<br>[3]"] --- E["3.9<br>[4]"]
+  end
+```
+
+## Diagrama: Ciclo for
+
+Inicialización, condición y actualización en una sola línea.
+
+```mermaid
+flowchart LR
+  I["i = 0"] --> C{"i < n"}
+  C -- Sí --> B["cuerpo del ciclo"] --> U["i++"] --> C
+  C -- No --> F["fin"]
+```
 
 ## Código de ejemplo
 
@@ -74,6 +103,149 @@ public class TablaYArreglo {
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Tabla de multiplicar
+
+Muestra la tabla de un número del 1 al 10.
+
+```java
+int n = 7;
+for (int i = 1; i <= 10; i++)
+    System.out.println(n + " x " + i + " = " + n * i);
+```
+
+Salida / resultado:
+
+```text
+7 x 1 = 7
+7 x 2 = 14
+...
+7 x 10 = 70
+```
+
+**Por qué funciona:** for es ideal cuando sabes cuántas vueltas habrá.
+
+### Ejemplo 2: Notas del grupo
+
+Lee 5 notas en un arreglo, calcula el promedio y cuántas superan el promedio.
+
+```java
+double[] notas = {3.5, 4.2, 2.8, 5.0, 3.9};
+double suma = 0;
+for (int i = 0; i < notas.length; i++) suma += notas[i];
+double prom = suma / notas.length;
+int arriba = 0;
+for (double x : notas) if (x > prom) arriba++;
+System.out.printf("Promedio %.2f, %d notas por encima%n", prom, arriba);
+```
+
+Salida / resultado:
+
+```text
+Promedio 3,88, 3 notas por encima
+```
+
+**Por qué funciona:** se necesitan dos recorridos: el primero para el promedio y el segundo para comparar.
+
+## Ejercicios de práctica (9)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Muestra los números pares del 2 al 50 con for.
+
+<details><summary>Ver solución</summary>
+
+`for (int i = 2; i <= 50; i += 2) System.out.println(i);`
+
+</details>
+
+2. Declara un arreglo con los 12 meses del año e imprime el tercero.
+
+<details><summary>Ver solución</summary>
+
+`String[] meses = {"Enero", …}; System.out.println(meses[2]);`
+
+</details>
+
+3. ¿Qué error ocurre con `int[] a = new int[5]; a[5] = 3;`?
+
+<details><summary>Ver solución</summary>
+
+ArrayIndexOutOfBoundsException: los índices válidos son 0 a 4.
+
+</details>
+
+4. ¿Qué valor tienen los elementos de `new int[4]` y de `new String[4]`?
+
+<details><summary>Ver solución</summary>
+
+0 para int y null para String.
+
+</details>
+
+### Intermedio
+
+5. Calcula el factorial de n con for.
+
+<details><summary>Ver solución</summary>
+
+```java
+long f = 1;
+for (int i = 2; i <= n; i++) f *= i;
+```
+
+</details>
+
+6. Llena un arreglo con 10 números aleatorios del 1 al 100 y muéstralo.
+
+<details><summary>Ver solución</summary>
+
+```java
+int[] a = new int[10];
+for (int i = 0; i < a.length; i++) a[i] = (int) (Math.random() * 100) + 1;
+System.out.println(java.util.Arrays.toString(a));
+```
+
+</details>
+
+7. Muestra un arreglo al revés.
+
+<details><summary>Ver solución</summary>
+
+`for (int i = a.length - 1; i >= 0; i--) System.out.print(a[i] + " ");`
+
+</details>
+
+### Avanzado
+
+8. Imprime un triángulo de asteriscos de n filas con dos for anidados.
+
+<details><summary>Ver solución</summary>
+
+```java
+for (int i = 1; i <= n; i++) {
+    for (int j = 1; j <= i; j++) System.out.print("*");
+    System.out.println();
+}
+```
+
+</details>
+
+9. Calcula los primeros n términos de Fibonacci y guárdalos en un arreglo.
+
+<details><summary>Ver solución</summary>
+
+```java
+long[] f = new long[n];
+f[0] = 0; if (n > 1) f[1] = 1;
+for (int i = 2; i < n; i++) f[i] = f[i - 1] + f[i - 2];
+```
+
+</details>
+
 ## Taller en clase
 
 1. Imprime con for anidados: un triángulo rectángulo de asteriscos de altura n, y luego una pirámide centrada.
@@ -97,6 +269,8 @@ Liang (2012), secciones 6.1, 6.2, 6.6 y 6.7.
 
 - [Video del parcelador: arreglos](https://www.youtube.com/watch?v=v5rPVciWAvw)
 - [Buscar en YouTube: ciclo for anidado java patrones](https://www.youtube.com/results?search_query=ciclo+for+anidado+java+patrones)
+- [Buscar en YouTube: ciclo for java explicacion](https://www.youtube.com/results?search_query=ciclo+for+java+explicacion)
+- [Buscar en YouTube: arreglos en java desde cero](https://www.youtube.com/results?search_query=arreglos+en+java+desde+cero)
 
 ## Código en este repositorio
 

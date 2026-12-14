@@ -32,6 +32,16 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 | 100 min | Sustentación de la entrega 3 del proyecto por equipos |
 | 20 min | Retroalimentación y supletorios |
 
+## ¿Dónde se usa esto?
+
+- **Backtracking en la vida real:** Resolver un sudoku, encontrar la salida de un laberinto o armar horarios sin cruces se hace probando opciones y retrocediendo: recursión.
+- **Tu proyecto:** Esta semana se sustenta la entrega final: todo lo aprendido en un programa completo.
+
+## Material de clase
+
+- [Ejemplo de proyecto: EcoGest](../../material/semana-16/ejemplo-proyecto-ecogest.pdf) (PDF, 2.1 MB)
+- [Idea de proyecto: laberinto recursivo con interfaz gráfica](../../material/semana-16/laberinto-recursivo.pdf) (PDF, 3.9 MB)
+
 ## Explicación
 
 ### Torres de Hanói
@@ -45,6 +55,19 @@ En un arreglo ordenado, compara con el del medio: si es menor busca en la mitad 
 ### Preparar la sustentación
 
 Cada integrante debe poder explicar cualquier parte del código y hacer un cambio pequeño en vivo. Lleva casos de prueba preparados.
+
+## Diagrama: Torres de Hanói con 3 discos
+
+Para mover n discos: mueve n − 1 a la torre auxiliar, mueve el grande, y vuelve a mover los n − 1 encima. Son 2ⁿ − 1 movimientos.
+
+```mermaid
+flowchart TD
+  H3["hanoi(3, A, C, B)"] --> H2a["hanoi(2, A, B, C)"]
+  H3 --> M3["mover disco 3: A → C"]
+  H3 --> H2b["hanoi(2, B, C, A)"]
+  H2a --> m1["A → C, A → B, C → B"]
+  H2b --> m2["B → A, B → C, A → C"]
+```
 
 ## Código de ejemplo
 
@@ -71,6 +94,132 @@ public class Clasicos {
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Torres de Hanói
+
+Muestra los movimientos para pasar n discos de la torre A a la C.
+
+```java
+static int movs = 0;
+static void hanoi(int n, char origen, char destino, char aux) {
+    if (n == 0) return;
+    hanoi(n - 1, origen, aux, destino);
+    System.out.println("Disco " + n + ": " + origen + " -> " + destino);
+    movs++;
+    hanoi(n - 1, aux, destino, origen);
+}
+```
+
+Salida / resultado:
+
+```text
+Disco 1: A -> C
+Disco 2: A -> B
+Disco 1: C -> B
+Disco 3: A -> C
+Disco 1: B -> A
+Disco 2: B -> C
+Disco 1: A -> C
+(7 movimientos)
+```
+
+### Ejemplo 2: Permutaciones de una palabra
+
+Genera todas las formas de ordenar las letras de una palabra.
+
+```java
+static void permutar(String prefijo, String resto) {
+    if (resto.isEmpty()) { System.out.println(prefijo); return; }
+    for (int i = 0; i < resto.length(); i++)
+        permutar(prefijo + resto.charAt(i),
+                 resto.substring(0, i) + resto.substring(i + 1));
+}
+```
+
+Salida / resultado:
+
+```text
+permutar("", "abc")
+abc acb bac bca cab cba
+```
+
+**Por qué funciona:** cada nivel escoge una letra para la siguiente posición y delega el resto: n! resultados.
+
+## Ejercicios de práctica (8)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. ¿Cuántos movimientos necesita Hanói con 10 discos?
+
+<details><summary>Ver solución</summary>
+
+2¹⁰ − 1 = 1.023.
+
+</details>
+
+2. ¿Cuántas permutaciones tiene una palabra de 5 letras distintas?
+
+<details><summary>Ver solución</summary>
+
+5! = 120.
+
+</details>
+
+### Intermedio
+
+3. Genera todos los subconjuntos de {1, 2, 3}.
+
+<details><summary>Ver solución</summary>
+
+Para cada elemento decide incluirlo o no: 2³ = 8 subconjuntos.
+
+</details>
+
+4. Dibuja con asteriscos un triángulo de n filas de forma recursiva (primero el triángulo de n − 1 y luego la fila n).
+
+<details><summary>Ver solución</summary>
+
+`tri(n): if (n == 0) return; tri(n - 1); System.out.println("*".repeat(n));`
+
+</details>
+
+5. Suma de un arreglo con divide y vencerás: suma de la mitad izquierda + suma de la mitad derecha.
+
+<details><summary>Ver solución</summary>
+
+Caso base: un solo elemento.
+
+</details>
+
+### Avanzado
+
+6. Laberinto: en una matriz con 0 (libre) y 1 (pared), encuentra si hay camino de (0,0) a la esquina opuesta.
+
+<details><summary>Ver solución</summary>
+
+Desde cada casilla libre no visitada, marca visitada y prueba las 4 direcciones recursivamente; si ninguna sirve, retrocede (backtracking).
+
+</details>
+
+7. Problema de las N reinas para N = 4: coloca 4 reinas sin que se ataquen.
+
+<details><summary>Ver solución</summary>
+
+Coloca una reina por fila; en cada fila prueba cada columna segura y avanza; si no hay, retrocede. Hay 2 soluciones para N = 4.
+
+</details>
+
+8. Flood fill (balde de pintura): cambia el color de una región conectada de una matriz.
+
+<details><summary>Ver solución</summary>
+
+fill(f, c): si fuera de límites o color distinto, termina; si no, pinta y llama a las 4 vecinas.
+
+</details>
+
 ## Taller en clase
 
 1. Ejecuta hanoi con 3 y 4 discos y verifica que el número de movimientos es 2ⁿ − 1.
@@ -92,6 +241,8 @@ Downey (2020), secciones 4.8 y 4.9.
 ## Videos y recursos
 
 - [Video del parcelador: recursión (lista de reproducción)](https://www.youtube.com/watch?v=cum3OrpURzc&list=PLkeaG1zpPTHhXOfy-mFbdqd1Zz4GnjcpC&index=23)
+- [Buscar en YouTube: torres de hanoi recursion java](https://www.youtube.com/results?search_query=torres+de+hanoi+recursion+java)
+- [Buscar en YouTube: backtracking explicacion](https://www.youtube.com/results?search_query=backtracking+explicacion)
 
 ## Código en este repositorio
 

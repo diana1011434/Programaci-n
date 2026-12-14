@@ -32,6 +32,16 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 | 55 min | Taller: refactorizar programas en métodos |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Funciones de una app:** Cada botón de una app llama a un método: “calcularEnvío”, “aplicarDescuento”. Dividir el problema en métodos permite que varias personas programen a la vez.
+- **Contratos en el software:** Una precondición dice qué debe cumplirse antes de usar un método (el peso debe ser positivo) y una poscondición qué garantiza al terminar. Así trabajan los equipos profesionales.
+- **Librerías:** Cuando usas `Math.sqrt` no sabes cómo está hecho por dentro: solo conoces su contrato (recibe un número no negativo y devuelve su raíz).
+
+## Material de clase
+
+- [Casos de uso: modelado, métodos y condicionales](../../material/semana-04/casos-de-uso-modelado.pdf) (PDF, 0.3 MB)
+
 ## Explicación
 
 ### Especificación
@@ -49,6 +59,32 @@ Un método agrupa instrucciones con un nombre. Firma: `public static double calc
 ### Ámbito
 
 Las variables declaradas dentro de un método solo existen allí. Los parámetros son copias de los argumentos (paso por valor para primitivos).
+
+## Diagrama: Llamada a un método
+
+El método recibe parámetros, hace su trabajo y devuelve un resultado a quien lo llamó.
+
+```mermaid
+sequenceDiagram
+  participant M as main
+  participant C as calcularIMC
+  M->>C: calcularIMC(70, 1.75)
+  Note over C: Precondición: peso > 0 y estatura > 0
+  C-->>M: devuelve 22.86
+  Note over M: Poscondición: el IMC es mayor que 0
+  M->>M: println(clasificar(22.86))
+```
+
+## Diagrama: Descomposición del problema
+
+```mermaid
+flowchart TD
+  P["Sistema de notas"] --> L["leerNotas()"]
+  P --> C["calcularDefinitiva()"]
+  P --> E["estado(definitiva)"]
+  P --> M["mostrarReporte()"]
+  C --> C1["promedioCorte(n1, n2, n3)"]
+```
 
 ## Código de ejemplo
 
@@ -73,6 +109,161 @@ public class Salud {
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Método con precondición y poscondición
+
+Escribe un método que calcule el índice de masa corporal y otro que lo clasifique.
+
+```java
+public class Salud {
+    /** Pre: peso > 0 y estatura > 0.  Pos: devuelve peso / estatura². */
+    static double imc(double peso, double estatura) {
+        if (peso <= 0 || estatura <= 0)
+            throw new IllegalArgumentException("Peso y estatura deben ser positivos");
+        return peso / (estatura * estatura);
+    }
+    static String clasificar(double imc) {
+        if (imc < 18.5) return "Bajo peso";
+        if (imc < 25)   return "Normal";
+        if (imc < 30)   return "Sobrepeso";
+        return "Obesidad";
+    }
+    public static void main(String[] args) {
+        double v = imc(70, 1.75);
+        System.out.printf("IMC: %.2f (%s)%n", v, clasificar(v));
+    }
+}
+```
+
+Salida / resultado:
+
+```text
+IMC: 22,86 (Normal)
+```
+
+**Por qué funciona:** cada método hace una sola cosa. Si alguien lo llama con datos inválidos, la precondición lo detecta de inmediato.
+
+### Ejemplo 2: Definitiva del semestre
+
+Los cortes valen 30 %, 30 % y 40 %. Modela el problema con un método.
+
+```java
+static double definitiva(double c1, double c2, double c3) {
+    return c1 * 0.30 + c2 * 0.30 + c3 * 0.40;
+}
+// definitiva(3.5, 4.0, 4.2) -> 3.93
+```
+
+Salida / resultado:
+
+```text
+3.93
+```
+
+## Ejercicios de práctica (8)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Escribe la firma (encabezado) de un método que reciba el radio y devuelva el área del círculo.
+
+<details><summary>Ver solución</summary>
+
+`static double areaCirculo(double radio)`
+
+</details>
+
+2. ¿Cuál es la precondición de un método que calcula la raíz cuadrada?
+
+<details><summary>Ver solución</summary>
+
+Que el número sea mayor o igual a cero.
+
+</details>
+
+3. ¿Qué diferencia hay entre un método `void` y uno que devuelve `int`?
+
+<details><summary>Ver solución</summary>
+
+El void hace algo (por ejemplo imprimir) pero no devuelve valor; el int devuelve un entero con return que se puede usar en una expresión.
+
+</details>
+
+### Intermedio
+
+4. Escribe un método `esPar(int n)` que devuelva true si n es par.
+
+<details><summary>Ver solución</summary>
+
+```java
+static boolean esPar(int n) {
+    return n % 2 == 0;
+}
+```
+
+</details>
+
+5. Escribe un método que convierta minutos a texto “h:mm” (por ejemplo, 135 → “2:15”).
+
+<details><summary>Ver solución</summary>
+
+```java
+static String aHoras(int minutos) {
+    return (minutos / 60) + ":" + String.format("%02d", minutos % 60);
+}
+```
+
+</details>
+
+6. Escribe `mayor(int a, int b, int c)` reutilizando `Math.max`.
+
+<details><summary>Ver solución</summary>
+
+```java
+static int mayor(int a, int b, int c) {
+    return Math.max(a, Math.max(b, c));
+}
+```
+
+</details>
+
+### Avanzado
+
+7. Modela una tienda: método para subtotal, para descuento (10 % si la compra supera 200.000) y para total. Escribe pre y poscondiciones de cada uno.
+
+<details><summary>Ver solución</summary>
+
+```java
+/** Pre: precio > 0, cantidad > 0. Pos: precio * cantidad */
+static double subtotal(double precio, int cantidad) { return precio * cantidad; }
+/** Pre: sub >= 0. Pos: 10 % si sub > 200000, si no 0 */
+static double descuento(double sub) { return sub > 200000 ? sub * 0.10 : 0; }
+/** Pos: total = sub - descuento */
+static double total(double precio, int cantidad) {
+    double s = subtotal(precio, cantidad);
+    return s - descuento(s);
+}
+```
+
+</details>
+
+8. Escribe un método que reciba una fecha (día, mes, año) y diga si es válida, considerando años bisiestos.
+
+<details><summary>Ver solución</summary>
+
+```java
+static boolean bisiesto(int a) { return a % 4 == 0 && a % 100 != 0 || a % 400 == 0; }
+static boolean fechaValida(int d, int m, int a) {
+    if (m < 1 || m > 12 || d < 1) return false;
+    int[] dias = {31, bisiesto(a) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    return d <= dias[m - 1];
+}
+```
+
+</details>
+
 ## Taller en clase
 
 1. Escribe la especificación completa (E, S, pre, pos) de: área de un triángulo, conversión de pesos a dólares, cálculo de la cuota fija de un préstamo.
@@ -96,6 +287,8 @@ Liang (2012), capítulo 5. Complementaria: secciones 1.11 y 2.7.
 
 - [Buscar en YouTube: metodos en java parametros y return](https://www.youtube.com/results?search_query=metodos+en+java+parametros+y+return)
 - [Clase Math de Java (documentación)](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html)
+- [Buscar en YouTube: metodos en java parametros return](https://www.youtube.com/results?search_query=metodos+en+java+parametros+return)
+- [Buscar en YouTube: precondiciones y postcondiciones programacion](https://www.youtube.com/results?search_query=precondiciones+y+postcondiciones+programacion)
 
 ## Código en este repositorio
 

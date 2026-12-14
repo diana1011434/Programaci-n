@@ -32,6 +32,16 @@ Versión interactiva (laboratorio y quiz): https://diana1011434.github.io/Progra
 | 75 min | Taller de ciclos |
 | 15 min | Quiz |
 
+## ¿Dónde se usa esto?
+
+- **Validar contraseñas:** Las apps te piden la contraseña “mientras” sea incorrecta, hasta un máximo de intentos.
+- **Juegos:** El bucle principal de un videojuego se repite 60 veces por segundo: leer controles, actualizar, dibujar.
+- **Ahorro programado:** Calcular en cuántos meses alcanzas una meta de ahorro con interés es un while: se repite hasta llegar a la meta.
+
+## Material de clase
+
+- [Laboratorio: estructuras de control](../../material/semana-07/laboratorio-estructuras-de-control.pdf) (PDF, 0.2 MB)
+
 ## Explicación
 
 ### while
@@ -49,6 +59,21 @@ Contador: `c++` (cuenta cuántas veces pasa algo). Acumulador: `suma += x` (va s
 ### Centinela
 
 Un valor especial que indica “terminé”, por ejemplo -1 al ingresar notas. El centinela no se procesa como dato.
+
+## Diagrama: Ciclo while
+
+La condición se evalúa ANTES de cada vuelta: un while puede no ejecutarse nunca; un do-while siempre se ejecuta al menos una vez.
+
+```mermaid
+flowchart TD
+  A["intentos = 0"] --> B{"intentos < 3 y no acertó"}
+  B -- Sí --> C[/"Leer clave"/]
+  C --> D["intentos = intentos + 1"]
+  D --> B
+  B -- No --> E{"¿acertó?"}
+  E -- Sí --> F[/"Bienvenido"/]
+  E -- No --> G[/"Cuenta bloqueada"/]
+```
 
 ## Código de ejemplo
 
@@ -79,6 +104,190 @@ public class Notas {
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo 1: Adivina el número
+
+La computadora piensa un número del 1 al 100 y te da pistas hasta que aciertes.
+
+```java
+import java.util.Random;
+import java.util.Scanner;
+
+public class Adivina {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int secreto = new Random().nextInt(100) + 1;
+        int intento, veces = 0;
+        do {
+            System.out.print("Tu número: ");
+            intento = sc.nextInt();
+            veces++;
+            if (intento < secreto) System.out.println("Más alto");
+            else if (intento > secreto) System.out.println("Más bajo");
+        } while (intento != secreto);
+        System.out.println("¡Acertaste en " + veces + " intentos!");
+    }
+}
+```
+
+Salida / resultado:
+
+```text
+Tu número: 50
+Más alto
+Tu número: 75
+Más bajo
+Tu número: 62
+¡Acertaste en 3 intentos!
+```
+
+**Por qué funciona:** do-while es ideal porque siempre hay que pedir al menos un número.
+
+### Ejemplo 2: Meta de ahorro
+
+Ahorras 200.000 al mes con 1 % de interés mensual. ¿En cuántos meses llegas a 3.000.000?
+
+```java
+double saldo = 0;
+int meses = 0;
+while (saldo < 3_000_000) {
+    saldo = saldo * 1.01 + 200_000;
+    meses++;
+}
+System.out.printf("%d meses, saldo $%,.0f%n", meses, saldo);
+```
+
+Salida / resultado:
+
+```text
+15 meses, saldo $3.219.379
+```
+
+**Por qué funciona:** no sabemos cuántas vueltas habrá: el while se repite mientras no se cumpla la meta.
+
+## Ejercicios de práctica (10)
+
+Intenta cada uno antes de abrir la solución.
+
+### Básico
+
+1. Muestra los números del 1 al 10 con while.
+
+<details><summary>Ver solución</summary>
+
+```java
+int i = 1;
+while (i <= 10) { System.out.println(i); i++; }
+```
+
+</details>
+
+2. ¿Cuántas veces se ejecuta? `int i = 10; while (i < 5) { i++; }`
+
+<details><summary>Ver solución</summary>
+
+Ninguna: la condición es falsa desde el inicio.
+
+</details>
+
+3. ¿Qué es un ciclo infinito? Da un ejemplo.
+
+<details><summary>Ver solución</summary>
+
+Un ciclo cuya condición nunca se vuelve falsa: `int i = 1; while (i > 0) { i++; }` (hasta desbordarse). Se evita actualizando la variable de control hacia la salida.
+
+</details>
+
+### Intermedio
+
+4. Lee números hasta que el usuario escriba 0 y muestra la suma y el promedio.
+
+<details><summary>Ver solución</summary>
+
+```java
+int n, suma = 0, cont = 0;
+n = sc.nextInt();
+while (n != 0) { suma += n; cont++; n = sc.nextInt(); }
+if (cont > 0) System.out.println("Suma " + suma + ", promedio " + (double) suma / cont);
+```
+
+</details>
+
+5. Pide una nota hasta que sea válida (entre 0 y 5) con do-while.
+
+<details><summary>Ver solución</summary>
+
+```java
+double nota;
+do {
+    System.out.print("Nota (0-5): ");
+    nota = sc.nextDouble();
+} while (nota < 0 || nota > 5);
+```
+
+</details>
+
+6. Cuenta los dígitos de un número entero positivo.
+
+<details><summary>Ver solución</summary>
+
+```java
+int cont = 0;
+do { n /= 10; cont++; } while (n > 0);
+```
+
+</details>
+
+7. Invierte los dígitos de un número (1234 → 4321).
+
+<details><summary>Ver solución</summary>
+
+```java
+int inv = 0;
+while (n > 0) { inv = inv * 10 + n % 10; n /= 10; }
+```
+
+</details>
+
+### Avanzado
+
+8. Calcula el máximo común divisor de dos números con el algoritmo de Euclides.
+
+<details><summary>Ver solución</summary>
+
+```java
+while (b != 0) { int r = a % b; a = b; b = r; }
+System.out.println("MCD = " + a);
+```
+
+</details>
+
+9. Determina si un número es primo usando while (solo hasta la raíz cuadrada).
+
+<details><summary>Ver solución</summary>
+
+```java
+boolean primo = n > 1;
+int d = 2;
+while (primo && d * d <= n) { if (n % d == 0) primo = false; d++; }
+```
+
+</details>
+
+10. Conjetura de Collatz: si n es par, n = n/2; si es impar, n = 3n + 1. Cuenta los pasos hasta llegar a 1 desde n = 27.
+
+<details><summary>Ver solución</summary>
+
+111 pasos.
+
+```java
+int pasos = 0;
+while (n != 1) { n = n % 2 == 0 ? n / 2 : 3 * n + 1; pasos++; }
+```
+
+</details>
+
 ## Taller en clase
 
 1. Pide un número entre 1 y 10 hasta que el usuario lo escriba bien (do-while).
@@ -102,3 +311,5 @@ Liang (2012), secciones 4.1 a 4.6.
 
 - [Ada Lovelace, la primera programadora (BBC)](https://www.bbc.co.uk/programmes/b0092j0x)
 - [Buscar en YouTube: ciclo while do while java](https://www.youtube.com/results?search_query=ciclo+while+do+while+java)
+- [Buscar en YouTube: ciclo while y do while java](https://www.youtube.com/results?search_query=ciclo+while+y+do+while+java)
+- [Buscar en YouTube: ejercicios de ciclos java resueltos](https://www.youtube.com/results?search_query=ejercicios+de+ciclos+java+resueltos)
